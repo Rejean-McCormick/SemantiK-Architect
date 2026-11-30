@@ -1,3 +1,7 @@
+<!-- koa-multilingual-v6-20261129:begin -->
+> **Référence de développement multilingue :** [Architecture multilingue du dépôt](docs/MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](docs/CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
+<!-- koa-multilingual-v6-20261129:end -->
+
 # SemantiK Architect 1.3.0-alpha.2 — ecosystem-aligned articulation
 
 SemantiK Architect is a deterministic semantic-to-human multilingual communication engine. The 1.3 alpha keeps the stable portable `kristal_state/6.0` articulation boundary, aligns it with Kristal/Kristall `7.0.0-draft.3.2`, and retains the first **mathematical communication profile**: MathKristal Formula IR is projected explicitly into the canonical semantic graph, planned as a mathematical articulation operation, and delegated to **Informath / MathCore / GF** for verbal realization.
