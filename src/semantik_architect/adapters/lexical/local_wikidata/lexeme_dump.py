@@ -10,7 +10,7 @@ import bz2
 import gzip
 import json
 from pathlib import Path
-from typing import Any, Dict, Iterator, Mapping, Optional
+from typing import Any, Dict, Iterator, Mapping, Optional, TextIO
 
 DEFAULT_LEXICAL_CATEGORY_MAP: Dict[str, str] = {
     "Q24905": "NOUN",
@@ -31,31 +31,72 @@ def iter_json_records(path: Path) -> Iterator[Mapping[str, Any]]:
     else:
         opener = open
 
-    with opener(path, "rt", encoding="utf-8") as f:
-        for raw in f:
-            line = raw.strip()
-            if not line or line in ("[", "]", ","):
-                continue
-            if line.endswith(","):
-                line = line[:-1].rstrip()
-            try:
-                obj = json.loads(line)
-            except json.JSONDecodeError:
-                f.seek(0)
-                data = json.load(f)
-                if isinstance(data, list):
-                    for item in data:
-                        if isinstance(item, dict):
-                            yield item
-                elif isinstance(data, dict):
-                    yield data
-                return
-            if isinstance(obj, dict):
-                yield obj
-            elif isinstance(obj, list):
-                for item in obj:
-                    if isinstance(item, dict):
-                        yield item
+    with opener(path, "rt", encoding="utf-8-sig") as stream:
+        yield from _iter_objects(stream)
+
+
+def _iter_objects(stream: TextIO) -> Iterator[Mapping[str, Any]]:
+    """Parse one top-level array or a sequence of JSON records, never rewinding."""
+    block_size = 64 * 1024
+    decoder = json.JSONDecoder()
+    buffer = ""
+    cursor = 0
+
+    def token() -> str:
+        nonlocal buffer, cursor
+        while True:
+            while cursor < len(buffer) and buffer[cursor] in " \t\r\n":
+                cursor += 1
+            if cursor < len(buffer):
+                return buffer[cursor]
+            buffer = stream.read(block_size)
+            cursor = 0
+            if not buffer:
+                return ""
+
+    first = token()
+    if not first:
+        return
+    array = first == "["
+    if array:
+        cursor += 1
+        first = token()
+    if not array or first != "]":
+        while True:
+            if token() != "{":
+                raise ValueError("Expected a Wikidata record object")
+            while True:
+                try:
+                    record, cursor = decoder.raw_decode(buffer, cursor)
+                    break
+                except json.JSONDecodeError as exc:
+                    # Partial strings can start far from the end of a chunk.
+                    # A broken token in the interior should fail immediately.
+                    if exc.pos + 8 < len(buffer) and not exc.msg.startswith(
+                        "Unterminated string"
+                    ):
+                        raise
+                    chunk = stream.read(max(block_size, len(buffer) - cursor))
+                    if not chunk:
+                        raise
+                    buffer = buffer[cursor:] + chunk
+                    cursor = 0
+            yield record
+            sep = token()
+            if not array:
+                if not sep:
+                    return
+                if sep == "{":
+                    continue
+                raise ValueError("Expected another Wikidata record")
+            if sep == "]":
+                break
+            if sep != ",":
+                raise ValueError("Expected comma or closing bracket in Wikidata array")
+            cursor += 1
+    cursor += 1
+    if token():
+        raise ValueError("Unexpected content after Wikidata array")
 
 
 def _is_lexeme_record(record: Mapping[str, Any]) -> bool:
@@ -66,17 +107,22 @@ def _is_lexeme_record(record: Mapping[str, Any]) -> bool:
     )
 
 
+def _localized_text(
+    values: Any, requested: str
+) -> tuple[Optional[str], Optional[str]]:
+    """Return the value and the actual source key, including a base-language fallback."""
+    if isinstance(values, dict):
+        for code in (requested, requested.split("-", 1)[0]):
+            row = values.get(code)
+            if isinstance(row, dict):
+                value = row.get("value")
+                if isinstance(value, str) and value:
+                    return value, code
+    return None, None
+
+
 def _get_lemma_for_lang(record: Mapping[str, Any], lang_code: str) -> Optional[str]:
-    lemmas = record.get("lemmas")
-    if not isinstance(lemmas, dict):
-        return None
-    for code in (lang_code, lang_code.split("-", 1)[0]):
-        entry = lemmas.get(code)
-        if isinstance(entry, dict):
-            value = entry.get("value")
-            if isinstance(value, str) and value:
-                return value
-    return None
+    return _localized_text(record.get("lemmas"), lang_code)[0]
 
 
 def _extract_entity_id_from_snak(snak: Any) -> Optional[str]:
@@ -152,19 +198,14 @@ def _forms_for_lang(record: Mapping[str, Any], lang_code: str) -> list[dict[str,
         if not isinstance(form, dict):
             continue
         reps = form.get("representations") or {}
-        representation = None
-        if isinstance(reps, dict):
-            for code in (lang_code, lang_code.split("-", 1)[0]):
-                row = reps.get(code)
-                if isinstance(row, dict) and isinstance(row.get("value"), str):
-                    representation = row["value"]
-                    break
+        representation, actual_language = _localized_text(reps, lang_code)
         if not representation:
             continue
         out.append(
             {
                 "form_id": form.get("id"),
                 "value": representation,
+                "effective_language": actual_language,
                 "grammatical_features": [
                     x
                     for x in (form.get("grammaticalFeatures") or [])
@@ -213,7 +254,7 @@ def lexical_artifact_entries_from_wikidata_record(
     """
     if not _is_lexeme_record(record):
         return []
-    lemma = _get_lemma_for_lang(record, lang_code)
+    lemma, lemma_language = _localized_text(record.get("lemmas"), lang_code)
     if not lemma:
         return []
     lexeme_id = str(record.get("id") or "")
@@ -228,12 +269,7 @@ def lexical_artifact_entries_from_wikidata_record(
         if not isinstance(sense, dict):
             continue
         sense_id = str(sense.get("id") or lexeme_id)
-        glosses = sense.get("glosses") or {}
-        gloss = None
-        if isinstance(glosses, dict):
-            row = glosses.get(lang_code) or glosses.get(lang_code.split("-", 1)[0])
-            if isinstance(row, dict) and isinstance(row.get("value"), str):
-                gloss = row["value"]
+        gloss, gloss_language = _localized_text(sense.get("glosses"), lang_code)
 
         for qid in _sense_item_qids(sense):
             prefix = f"{semantic_namespace}:" if semantic_namespace else ""
@@ -250,6 +286,8 @@ def lexical_artifact_entries_from_wikidata_record(
                     "sense_ref": f"wikidata:{sense_id}",
                     "properties": {
                         "lemma": lemma,
+                        "lemma_language": lemma_language,
+                        "gloss_language": gloss_language,
                         "lexeme_id": lexeme_id,
                         "sense_id": sense_id,
                         "gloss": gloss,
