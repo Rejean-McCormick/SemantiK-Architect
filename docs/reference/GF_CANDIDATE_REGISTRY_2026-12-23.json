@@ -1,0 +1,1438 @@
+{
+  "format": "semantik-gf-candidate-inventory/1.0",
+  "observed_date": "2026-12-23",
+  "source_report_sha256": "80a7ff5b492c97eccb5d54a22e4c8cb97a25ed9867982b34cf16ffb6cd28537f",
+  "source_report_name": "PATRIMOINE_GF_PREUVES_EXISTANTES_20261223.json",
+  "observed_occurrences": 52,
+  "logical_ids": 21,
+  "distinct_lock_identities": 44,
+  "observed_artifact_matches": 260,
+  "classification_counts": {
+    "CANDIDATE_NOT_RELEASED": 41,
+    "EXCLUDED_RELEASED_INPUTS_ALREADY_DISTRIBUTED": 2,
+    "EXCLUDED_SIMULATED_PROTOTYPE_FIXTURE": 1
+  },
+  "location_scope": "Original owner workstation only; %USERPROFILE% resolves on that machine. Paths are observations, not portable bindings.",
+  "qualification_scope": "Historical integrity observations and compilation summaries only. No new conformance or external validation.",
+  "informath_executable_location": null,
+  "published_release": "https://github.com/Rejean-McCormick/SemantiK-Architect/releases/tag/runtime-konstellation-fr-2026-12-23",
+  "compositions": [
+    {
+      "lock_sha256": "69dfe2979592c5ec961e30924fd491e1d12216bda50e327273f23ddd77126fe7",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "defluens-core-en-1",
+        "language": "en",
+        "profile_id": "defluens-core-en-1",
+        "concrete": "DefluensCoreEng",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "c75a793c29d0835e3ac78c82aede9155388d426d1fd59666e8ccf3bdb35380b3",
+          "bridge.json": "97ddf41d2300d316410084143be8cbe6520299fa371f89449cd142d541ca3933",
+          "lexicon.json": "2b4cc9ab94472f3e63aeb9f62a86b27931bcea080053423d493ae552f6ed5b42",
+          "profile.json": "090ed91cd574bba14c996ad5ef1c6edb58ea313703f3f710812cb47e7d09bef5",
+          "conformance.suite.json": "e2d42db07c8e1652aa639939fcd5b47aa9c3614ff5e8d3eeb04c6bda3a89ef18"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 31478,
+        "bridge.json": 3398,
+        "lexicon.json": 7932,
+        "profile.json": 600,
+        "conformance.suite.json": 18419,
+        "pipeline.lock.json": 679
+      },
+      "observed_locations": [
+        "%USERPROFILE%\\Downloads\\Ars_Magna_Defluens\\semantik_candidates\\defluens-core-en-1"
+      ],
+      "observed_build_evidence": [
+        {
+          "location": "%USERPROFILE%\\Downloads\\Ars_Magna_Defluens\\semantik_candidates\\defluens-core-en-1\\build-report.json",
+          "metadata": {
+            "status": "PGF_BUILT_CANDIDATE_ONLY",
+            "profile_id": "defluens-core-en-1",
+            "runtime_set_id": "defluens-core-en-1",
+            "language": "en",
+            "released": false,
+            "activated": false,
+            "linguistically_certified": false,
+            "pgf_sha256": "c75a793c29d0835e3ac78c82aede9155388d426d1fd59666e8ccf3bdb35380b3"
+          },
+          "kind": "owner_existing_build_report_summary_not_conformance"
+        }
+      ]
+    },
+    {
+      "lock_sha256": "6d5c7b1b43facf5694702be22a1c77d4e548f42409cfe6689ac2b4daa72cfce3",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "defluens-core-fr-1",
+        "language": "fr",
+        "profile_id": "defluens-core-fr-1",
+        "concrete": "DefluensCoreFre",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "b473eb8e7982fbd708626b9e73677682d12e3b5f6c9ca0abf3e1b2fa1e024a6d",
+          "bridge.json": "97ddf41d2300d316410084143be8cbe6520299fa371f89449cd142d541ca3933",
+          "lexicon.json": "993773d2cd9d7e86246c979e39b190dfa39f26239d4772a5689e2c61ec075977",
+          "profile.json": "7c97a1747f3d40a874559c3d6c4b551c5b03eaf8245b5a61fc845f4c2d80dbfc",
+          "conformance.suite.json": "65bc8eb3b4494aed622c5c077f9bd7ad5cf6c1360e64f273b292b9f7106e5225"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 509913,
+        "bridge.json": 3398,
+        "lexicon.json": 7932,
+        "profile.json": 600,
+        "conformance.suite.json": 18419,
+        "pipeline.lock.json": 679
+      },
+      "observed_locations": [
+        "%USERPROFILE%\\Downloads\\Ars_Magna_Defluens\\semantik_candidates\\defluens-core-fr-1"
+      ],
+      "observed_build_evidence": [
+        {
+          "location": "%USERPROFILE%\\Downloads\\Ars_Magna_Defluens\\semantik_candidates\\defluens-core-fr-1\\build-report.json",
+          "metadata": {
+            "status": "PGF_BUILT_CANDIDATE_ONLY",
+            "profile_id": "defluens-core-fr-1",
+            "runtime_set_id": "defluens-core-fr-1",
+            "language": "fr",
+            "released": false,
+            "activated": false,
+            "linguistically_certified": false,
+            "pgf_sha256": "b473eb8e7982fbd708626b9e73677682d12e3b5f6c9ca0abf3e1b2fa1e024a6d"
+          },
+          "kind": "owner_existing_build_report_summary_not_conformance"
+        }
+      ]
+    },
+    {
+      "lock_sha256": "25675d24c8b71c823bb2bfac07ba1d4942919c8e093fb7c054d0d784a5f52e39",
+      "classification": "EXCLUDED_RELEASED_INPUTS_ALREADY_DISTRIBUTED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "konstellation-fr-1",
+        "language": "fr",
+        "profile_id": "konstellation-explorer-1",
+        "concrete": "KonstellationFre",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "ccd3ef8ea769d3d66233b316fc3822ff3ea532f117d10f490faee9cd64455268",
+          "bridge.json": "2aaced5f20635482a29d2bbeda6ad30a782ceeecae07e25d60ae1e4d7e38c58a",
+          "lexicon.json": "6f25bc46cf732f097220ecc977509145dbc3dbf7eca8cd9f711fdbae9034340b",
+          "profile.json": "4310341c5f2f56b93c073b61a16f7979a82f1cdd6b6e19ce6a85b791070225b4",
+          "conformance.suite.json": "48ef3d977f4bc1ee1206e57069bd9d8db2cb490bcfb7110735851fe75ea8da31"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 349,
+        "bridge.json": 238,
+        "lexicon.json": 4698,
+        "profile.json": 286,
+        "conformance.suite.json": 91925,
+        "pipeline.lock.json": 686
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\Theophile_Konstellation_SemantiK_TestKit\\live\\candidate\\konstellation-fr-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "4e65bea13f1947bc36256dc7c026005f19de89d623cbc8fc62384c267fa999f5",
+      "classification": "EXCLUDED_SIMULATED_PROTOTYPE_FIXTURE",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "konstellation-fr-3",
+        "language": "fr",
+        "profile_id": "konstellation-explorer-3",
+        "concrete": "KonstellationFre",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "50c6c7167e346d90aea1ecf15b0647bbd53fe708e10b697bba3e8b6cc8cdc75b",
+          "bridge.json": "55f6d61d4a9de1d9cede218bc9a3ccd2ad3d5e4086698d15a5097ab5a90625c9",
+          "lexicon.json": "f97965d1e12b6c6514a2309ee72bcfb13d721c9e0d1edca17818e660a5c38bec",
+          "profile.json": "17b2b3a606b5934b42e01f3ee5577ef44f0c1d28d98b3492830966b89946f683",
+          "conformance.suite.json": "09769b40f33e85d869016318d093bfaeb9efab27a37c2c557dba9408f468a81e"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 29,
+        "bridge.json": 646,
+        "lexicon.json": 4499,
+        "profile.json": 520,
+        "conformance.suite.json": 11933,
+        "pipeline.lock.json": 671
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\bundle\\prototype\\candidate\\konstellation-fr-3"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "89ef35028aaa4dd5e997757366f3dc714e7f61f9d7ea85f1c602ea1ee07d8b78",
+      "classification": "EXCLUDED_RELEASED_INPUTS_ALREADY_DISTRIBUTED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "konstellation-fr-3",
+        "language": "fr",
+        "profile_id": "konstellation-explorer-3",
+        "concrete": "KonstellationFre",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "1aa35da074ffb8a0ef923157daaa9a932f120f84d9b868390c7a5b7d95537a2f",
+          "bridge.json": "55f6d61d4a9de1d9cede218bc9a3ccd2ad3d5e4086698d15a5097ab5a90625c9",
+          "lexicon.json": "f97965d1e12b6c6514a2309ee72bcfb13d721c9e0d1edca17818e660a5c38bec",
+          "profile.json": "17b2b3a606b5934b42e01f3ee5577ef44f0c1d28d98b3492830966b89946f683",
+          "conformance.suite.json": "09769b40f33e85d869016318d093bfaeb9efab27a37c2c557dba9408f468a81e"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 2168,
+        "bridge.json": 646,
+        "lexicon.json": 4499,
+        "profile.json": 520,
+        "conformance.suite.json": 11933,
+        "pipeline.lock.json": 686
+      },
+      "observed_locations": [
+        "%USERPROFILE%\\Downloads\\Ars_Magna_Defluens\\semantik_candidates\\konstellation-fr-3"
+      ],
+      "observed_build_evidence": [
+        {
+          "location": "%USERPROFILE%\\Downloads\\Ars_Magna_Defluens\\semantik_candidates\\konstellation-fr-3\\build-report.json",
+          "metadata": {
+            "status": "PGF_BUILT_CANDIDATE_ONLY",
+            "profile_id": "konstellation-explorer-3",
+            "runtime_set_id": "konstellation-fr-3",
+            "language": "fr",
+            "released": false,
+            "activated": false,
+            "linguistically_certified": false,
+            "pgf_sha256": "1aa35da074ffb8a0ef923157daaa9a932f120f84d9b868390c7a5b7d95537a2f"
+          },
+          "kind": "owner_existing_build_report_summary_not_conformance"
+        }
+      ]
+    },
+    {
+      "lock_sha256": "87973c13a17be1d1d4603e2927efed44412343a0976edb7f8ae9188135f576af",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "konstellation-fr-lab-4",
+        "language": "fr",
+        "profile_id": "konstellation-explorer-4",
+        "concrete": "KonstellationLabFre",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "bacf6adff626a6b4fa81b9756c4543d91bb17bad2343811721f6223175eba610",
+          "bridge.json": "6f4bac6e72ba75ef379c7a85bd169fbabce04f62303478dd009208eba0a844c9",
+          "lexicon.json": "cdde0ef227a3852f31d51827e8e40158c3b1cd2f761bf5c2213efaa2ac1efb20",
+          "profile.json": "d7c7e5a50e20caf72cc13263a20c01a24e66670b712965b4b0ec941537add256",
+          "conformance.suite.json": "dc164c58629dbc6247655489966b9730638af1314f86f7cdfd92b3d87dd133fa"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 545,
+        "bridge.json": 614,
+        "lexicon.json": 392,
+        "profile.json": 492,
+        "conformance.suite.json": 91359,
+        "pipeline.lock.json": 693
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\corpus-lab-30\\build\\candidate\\konstellation-fr-lab-4"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "4b54dd697d7147b82e3ea690ca8573542e16608f7794950906670865d3cc2bf9",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-ca-lab-1",
+        "language": "ca",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeCat",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "952825ba48bdcb57bc311df13b5068d8fa43dedaab5aea85db8acceab81b74ce",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "1a8c6841c8c62af753d95c5b3d8173746a7cc735a9c719864e6d7a65bcbb76f1"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 23509,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Cat\\candidate\\semantik-core-ca-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "712b4ef9c9c5cc1e4a3660f8267f122fb351974b9f1a9b79d3f003faeea4c198",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-ca-lab-1",
+        "language": "ca",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeCat",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "2337fed4ea7ec358bdfe505ade28cc3caf6f9c3e5ddaa990a999204f112e6c07",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "1a8c6841c8c62af753d95c5b3d8173746a7cc735a9c719864e6d7a65bcbb76f1"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 2451201,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Cat\\candidate\\semantik-core-ca-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "b0163dee4e38e52e3d450c246519eb606838794f580fbcae93d1b1e7b45868bb",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-ca-lab-1",
+        "language": "ca",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeCat",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "d70e1c2c01acf613e8131af9ec91af8eed7026beaceb998b759b3a6e6b13e530",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "1a8c6841c8c62af753d95c5b3d8173746a7cc735a9c719864e6d7a65bcbb76f1"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 23509,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Cat\\candidate\\semantik-core-ca-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "27c27ff1014ca56cd2c8e7cc2f8c0d80d0524b3b4e04370db5e39b4ec57e4484",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-da-lab-1",
+        "language": "da",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeDan",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "fd610a9d5f358615e96e4824a7239c5bdf663c564682f1acb871602eec953aa7",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "2fd361b3d42fe82a08cabc45906111c1c079b8adcc0f1a6d18839c0a6ce82424"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 150798,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Dan\\candidate\\semantik-core-da-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "ec1e829ae809f42125ff0cf8646d38b6e91abd4299222f511fd3affe88265348",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-da-lab-1",
+        "language": "da",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeDan",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "ac563e32425a34e1da72a398ff1c45dab981b441ca5d8e86c9ba69af7cc11f48",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "2fd361b3d42fe82a08cabc45906111c1c079b8adcc0f1a6d18839c0a6ce82424"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 13909,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Dan\\candidate\\semantik-core-da-lab-1",
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Dan\\candidate\\semantik-core-da-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "4251e85bb973c260233c97693a7f1da7d0543024fb0d0395dd8ff89156954127",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-en-lab-1",
+        "language": "en",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeEng",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "a5687eb3984f4307a6431c348f7ff18bc189e5fd99f81d02b4f99c32cdd3a149",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "478ef9f97b22f7cb2ef228d5fe82cd6b7b101d700f5521b2bcbe3d531a39d18d"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 93842,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Eng\\candidate\\semantik-core-en-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "6da59a46784da2aafa2c08ce7846360a9688b425ee510b9aeb80e804a5dfa0cd",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-en-lab-1",
+        "language": "en",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeEng",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "45443aa623fd0a8f321395a799040a0ae56327061ed3f45a7eaf9082e052e961",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "478ef9f97b22f7cb2ef228d5fe82cd6b7b101d700f5521b2bcbe3d531a39d18d"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 22858,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Eng\\candidate\\semantik-core-en-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "c69bc59a4c745bafa35f452a35539dba78dc1fe5c68a42698ef271c3a1a6e35b",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-en-lab-1",
+        "language": "en",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeEng",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "57cfb67ce35656e5094542bdc75b86a365953ae632f18648a3b53e43d907b590",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "478ef9f97b22f7cb2ef228d5fe82cd6b7b101d700f5521b2bcbe3d531a39d18d"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 22858,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Eng\\candidate\\semantik-core-en-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "37ea401cd786c668a49a85d450f6311a22da8a314ba549cd9d17b1802389b0a8",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-es-lab-1",
+        "language": "es",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeSpa",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "3e3a0318347c4060e6a3fff8a9c59cfb48578edf29d9c5eae6ea9975fefe9fc3",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "590bb10e22eddd544a2d718558d82e43781aa188bd80184d9c0a93e1aa6f75cb"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 1583436,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Spa\\candidate\\semantik-core-es-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "3b203a79550b4f600c746d6a51f18840dbc87f2589105590955f6810627cfe95",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-es-lab-1",
+        "language": "es",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeSpa",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "8c6310773ee756f968fb6c2e8185a1af71c5f8f71bf66d9a189b33fbd7e014da",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "590bb10e22eddd544a2d718558d82e43781aa188bd80184d9c0a93e1aa6f75cb"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 24394,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Spa\\candidate\\semantik-core-es-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "a9f84b200fcbd4938a7ec327d7c273c491f87be3b4ff34af4cf8c1dc9adb558c",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-es-lab-1",
+        "language": "es",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeSpa",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "454fe2ec7700b150027543336aa2c03a550a2082830070ee3fff590734a605fe",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "590bb10e22eddd544a2d718558d82e43781aa188bd80184d9c0a93e1aa6f75cb"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 24394,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Spa\\candidate\\semantik-core-es-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "331dd49d8841f8c659a509f24a433170245fb5efae01e3f17208d8f1794bc9a1",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-et-lab-1",
+        "language": "et",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeEst",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "ea7f3c42413c29290c6061fe498ffa5f29b51aac05e7f509aea9ae176c9fb15f",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "cad785c40c44bf74678d1464f4c4735ea3848695feacc001391584b4b4d922b9"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 3734351,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Est\\candidate\\semantik-core-et-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "44f200cd5d79bac7fa94020476a542190ce73bd8bf35bee14d5b764eeae8f4e4",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-et-lab-1",
+        "language": "et",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeEst",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "46baf8f6a270852e3d0b4f90a2e49ffc61e11f313049598e83b0dd607c862b89",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "cad785c40c44bf74678d1464f4c4735ea3848695feacc001391584b4b4d922b9"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 13750,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Est\\candidate\\semantik-core-et-lab-1",
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Est\\candidate\\semantik-core-et-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "22ccc668a1b39f677524e1aef474883453c96fa77604c18c8e6b73a8b39b065d",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-fi-lab-1",
+        "language": "fi",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeFin",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "b0bb9caffb56da2f1da15af9b1200e07e4d264a071a1634fecf9b7b060715c2d",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "693cf6e1654b139dd2cc1e052784c3aff2fa4f5e637d46e0d33d836ac5b70df9"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 9431594,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Fin\\candidate\\semantik-core-fi-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "2f266dd7bada26a91516dad917911a564c4daabcfdc5ba7ee3b354a0af1ff99d",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-fi-lab-1",
+        "language": "fi",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeFin",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "c32760420b2b8bf0a82c4eb02060a2cc8fe0e7626e5fdbfc0ff7d8366f3b314b",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "693cf6e1654b139dd2cc1e052784c3aff2fa4f5e637d46e0d33d836ac5b70df9"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 13810,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Fin\\candidate\\semantik-core-fi-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "a06d5d2569545624c3bfd9f50fa8da4ce79d16fdbb41f30545490d3df35fd352",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-fi-lab-1",
+        "language": "fi",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeFin",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "49dae8f5a49d91a3b45f441563d04c5714e4d2ccbcad31bb98ca878a543f9903",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "693cf6e1654b139dd2cc1e052784c3aff2fa4f5e637d46e0d33d836ac5b70df9"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 13810,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Fin\\candidate\\semantik-core-fi-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "04983c3ca4265bd6857de1b29dc3aa27cedd51a3b42700286645f50bf9280510",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-fr-lab-1",
+        "language": "fr",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeFre",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "f6a87a240fb132e9dc4e384cd40a9392812c72e2b687cd7898bedcb479d93bab",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "75c8094d68d45c9f1697e2c0422a190af854dc0ab063e3933d5115c06e6523a5"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 29872,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Fre\\candidate\\semantik-core-fr-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "be4a27f6691654b33fb17eea6f424dc289dc99df7ccda1f689fc6b4d02ba050f",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-fr-lab-1",
+        "language": "fr",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeFre",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "dea1378b39405e2472e80f43dc779a42c96304c2bf354933b94e773cbc019220",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "75c8094d68d45c9f1697e2c0422a190af854dc0ab063e3933d5115c06e6523a5"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 29872,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Fre\\candidate\\semantik-core-fr-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "26cbd47e2182ab611d0d012ad406d28b80b6e7d6a7d8933d1e5b06c2f4b68356",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-hi-lab-1",
+        "language": "hi",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeHin",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "1be8580b2e220b226ebcf58061bb1e315640a0fdc5786f50dd400adcfd3b202c",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "f7d84093243f75b0cfde8caa29b18bc802a530359e993863b4f8ca514d30457a"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 276098,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Hin\\candidate\\semantik-core-hi-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "7059be3e6d587c42d08bdc8ecc17a82258c6832a4857944a8d043e0abff9dff6",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-hi-lab-1",
+        "language": "hi",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeHin",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "39d8232be11ba02fa949105e45786831d24087a80cdd8e33846776afb3205810",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "f7d84093243f75b0cfde8caa29b18bc802a530359e993863b4f8ca514d30457a"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 20578,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Hin\\candidate\\semantik-core-hi-lab-1",
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Hin\\candidate\\semantik-core-hi-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "46410e135037630dd588671c63445b9b936a54ab7a9aab028e2ae5286760a2f1",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-it-lab-1",
+        "language": "it",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeIta",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "46048fd9cf3554ab77b4fe6e14061a44ec1ab3281cd98b5388ab6bf6a876bf08",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "25a863f32f09ac9ea17bf97f28a9e1c82fa124f8e7de327f910d4cf0bf7f37ff"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 52672,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Ita\\candidate\\semantik-core-it-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "dc83845f6116413b5b4a84e4d920d40004f760fca834ab6a282c2dc53661ecf2",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-it-lab-1",
+        "language": "it",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeIta",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "8c2940f1f6c1f81735338a74d5318d36a0ab496397e0f6b4e807cc854d6d75df",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "25a863f32f09ac9ea17bf97f28a9e1c82fa124f8e7de327f910d4cf0bf7f37ff"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 52672,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Ita\\candidate\\semantik-core-it-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "0710887257b7e15e8f3a6a2e25149a7dc4aa54512e9a67818cb3d6a0e9fc7f86",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-ja-lab-1",
+        "language": "ja",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeJpn",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "5169e2f2cc93cfa25c1784eababe526517b7c67d31d1e5c5e57cc7f7ba7dda62",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "1ebc0e42d0f378e56e58ff33e75cc7e1c5df9c69e00c5776db69703fd219c21c"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 16828,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Jpn\\candidate\\semantik-core-ja-lab-1",
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Jpn\\candidate\\semantik-core-ja-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "d5961e764fa8c4798b3f1d4d8dbef4460b2ef2ee63e093e0bbd4248639f529ae",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-ja-lab-1",
+        "language": "ja",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeJpn",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "b214e30cf949e6487c6e36546043d05754e13a385e7e995294dac30733183b58",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "1ebc0e42d0f378e56e58ff33e75cc7e1c5df9c69e00c5776db69703fd219c21c"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 28782,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Jpn\\candidate\\semantik-core-ja-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "304b5784599984d8def394681ff42c81139637e1a21c73a939e7c54c7b18f921",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-nb-lab-1",
+        "language": "nb",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeNor",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "725e9b27ed12e6f72ea48a8c2dcff0aae30c866353760be147198d2c7c68751e",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "4f3e796a017fd9e0f16319fbee6e56d6cc84caee5231d37cd9dddb1e42e39e4b"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 13666,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Nor\\candidate\\semantik-core-nb-lab-1",
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Nor\\candidate\\semantik-core-nb-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "752badcc32e5972c818badbdc77ffdb7f928d0c48774c2e5dc211941fce8919e",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-nb-lab-1",
+        "language": "nb",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeNor",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "b2f2eb57d3405d8c675b612b26dd6da89dd8d7e9372e852c670fca48a5773eba",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "4f3e796a017fd9e0f16319fbee6e56d6cc84caee5231d37cd9dddb1e42e39e4b"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 154412,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Nor\\candidate\\semantik-core-nb-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "4a691e26c143431e28a30e92b723d4278416e80b81fc7e07bfe88549432d8f34",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-nl-lab-1",
+        "language": "nl",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeDut",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "95134764473b718e43faa2cfa1f31b26a41113868fadeea2260b079fca4be433",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "361ddf5e30e28b5686b76681cfaaa6e20f0863cb545b0968f5358bb82454317e"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 960537,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Dut\\candidate\\semantik-core-nl-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "ef2d06e65b4b00636fd6060c05fd1781dad328698c1b06d3f3f9e703c0962361",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-nl-lab-1",
+        "language": "nl",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeDut",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "93f35443fcd942f30d42c279a6ae333a0646d416cf953baa0d82cb4fd19ae926",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "361ddf5e30e28b5686b76681cfaaa6e20f0863cb545b0968f5358bb82454317e"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 14089,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Dut\\candidate\\semantik-core-nl-lab-1",
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Dut\\candidate\\semantik-core-nl-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "c9f75eb752e03aa4eed8e88551ee8aa1fefb90f6bd7876a53182ec0ee2afb536",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-pt-lab-1",
+        "language": "pt",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbePor",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "a888983c9d37a764bac81e333a41621ae9fbc3da09c8b4d31fe8f8c41d2c0cf1",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "bc18846606501af1ef64d0ce8ea8c13b559be15c12967c053fe8df70777f21d3"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 4771916,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Por\\candidate\\semantik-core-pt-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "e4f0a880fd0c05bf7e3d47d745ed2c329b05f60844b6c20961c246febfecb897",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-pt-lab-1",
+        "language": "pt",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbePor",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "e37fb0cb1f963a1a347ffd87c05ba46da3c372127865300cfac20f9e629148fe",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "bc18846606501af1ef64d0ce8ea8c13b559be15c12967c053fe8df70777f21d3"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 13963,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Por\\candidate\\semantik-core-pt-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "faca0eeed8b9d7d10f6393b205d6cdda3cac376d3099e61c32599d86491263a7",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-pt-lab-1",
+        "language": "pt",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbePor",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "cdc547dc778751fa196abed293813489467c8d4ae9d14d53ff577d2de54bdc2e",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "bc18846606501af1ef64d0ce8ea8c13b559be15c12967c053fe8df70777f21d3"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 13963,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Por\\candidate\\semantik-core-pt-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "507c6471a09f852f8c43d8afb472e671a73f13638f0d633cfefc3c3a3e057fe9",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-sv-lab-1",
+        "language": "sv",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeSwe",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "ca1e0704dfc677768a90ac28c780f105790bf0a151113c7da2751bdb5dfb05f7",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "8d13c811c24a1f241e8ed4b2ef1ef453445e5cf0c276e70ea14c0e8fda604429"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 13477,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Swe\\candidate\\semantik-core-sv-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "51a5b6436692a27493e2776b8d524d485e77f4370a4b9731dcc7dfa8187edf2d",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-sv-lab-1",
+        "language": "sv",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeSwe",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "d1eeac17f8c0e464d31dce296da27497024f5dccc7eabaa3d132a1b2f3860728",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "8d13c811c24a1f241e8ed4b2ef1ef453445e5cf0c276e70ea14c0e8fda604429"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 13477,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Swe\\candidate\\semantik-core-sv-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "51cd893b8e2edc7387fd76a654ab88cbbae85257ab6549faff7d2460d2d53a71",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-sv-lab-1",
+        "language": "sv",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeSwe",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "65f8a7d6732e2dc412f27f67cef162dd832fad94f740da65b87c3292e7abdcbe",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "8d13c811c24a1f241e8ed4b2ef1ef453445e5cf0c276e70ea14c0e8fda604429"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 99090,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Swe\\candidate\\semantik-core-sv-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "6b290ea82e0ee355e3ffff1666e48987ae23c2c6136c5aa3a3cecd91fee1f96f",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-th-lab-1",
+        "language": "th",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeTha",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "889715b9af2ef30dfae8d060cb928fcb7b3a50f20d533bc3ec140c1f3dfba65d",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "a1dcbcfdd2a8da004ccdc29094991f841748ab55a6f98187ade67c88a2c3c333"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 3432,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Tha\\candidate\\semantik-core-th-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "8d060706040cfb3899b146a36dfcad5ebb811f51f9e916fc89a9fc3710808835",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-th-lab-1",
+        "language": "th",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeTha",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "55cd88e0e162192d17a150245a58c6ff250c2a20e139397f241a37d8779c631e",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "a1dcbcfdd2a8da004ccdc29094991f841748ab55a6f98187ade67c88a2c3c333"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 18202,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Tha\\candidate\\semantik-core-th-lab-1",
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Tha\\candidate\\semantik-core-th-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "17e3cab6377f65a3bf58910a15cc0aa0e7d455f81b117409b669690b991e7687",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-ur-lab-1",
+        "language": "ur",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeUrd",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "5cba4d93d67acae624670424b7e711320a1fc572918d3de8f1bc711be384a720",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "2df1d4ce72ca1a87bed0eec1f954ce760fa573d24245981e3284b8929782e11d"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 235618,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-lab\\Urd\\candidate\\semantik-core-ur-lab-1"
+      ],
+      "observed_build_evidence": []
+    },
+    {
+      "lock_sha256": "7a6f26b6fb738bf842af9d646297d128e5a4efb38e6560ba87deffabf1225c50",
+      "classification": "CANDIDATE_NOT_RELEASED",
+      "lock": {
+        "schema_version": "1.0",
+        "runtime_set_id": "semantik-core-ur-lab-1",
+        "language": "ur",
+        "profile_id": "semantik-multilingual-core-lab-1",
+        "concrete": "SemantiKCoreProbeUrd",
+        "sa_gf_contract_version": "1.0",
+        "inputs": {
+          "grammar.pgf": "073a48a1dbf96edf9ce139b4e2e522f02208d57a3d46cb8809bd9be96526504a",
+          "bridge.json": "ffe323ae0611ad62081293adce94e493e8b4fa2358c639d9f6a5ad7eb287b545",
+          "lexicon.json": "2337c9975aedb052df4e08b0482e6b84000232e5e657c155e76cc96f80122688",
+          "profile.json": "9dc107d3ae6fe1b0df79d35922e61308248a1fae78434faaa44d9f813d1a1009",
+          "conformance.suite.json": "2df1d4ce72ca1a87bed0eec1f954ce760fa573d24245981e3284b8929782e11d"
+        }
+      },
+      "file_sizes": {
+        "grammar.pgf": 16357,
+        "bridge.json": 4641,
+        "lexicon.json": 78640,
+        "profile.json": 664,
+        "conformance.suite.json": 18397,
+        "pipeline.lock.json": 702
+      },
+      "observed_locations": [
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-active\\Urd\\candidate\\semantik-core-ur-lab-1",
+        "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console\\state\\multilingual-core-compact-active\\Urd\\candidate\\semantik-core-ur-lab-1"
+      ],
+      "observed_build_evidence": []
+    }
+  ]
+}

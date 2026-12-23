@@ -8,6 +8,19 @@
 
 # SemantiK Architect 1.3.0-alpha.2 — ecosystem-aligned articulation
 
+<!-- koa-gf-candidate-patrimony-20261223:begin -->
+## Existing GF candidates - 2026-12-23
+
+[GF candidate inventory and AI reuse instructions](docs/reference/GF_CANDIDATE_PATRIMONY_2026-12-23.md)
+
+The owner inventory identifies 44 distinct locked compositions across 52
+locations. 41 are eligible for a separate candidate-only package, two
+already have their five inputs distributed, and one simulated fixture is
+excluded. Locate and reuse existing exact lock identities before any build.
+No release, new qualification or activation is implied.
+<!-- koa-gf-candidate-patrimony-20261223:end -->
+
+
 <!-- koa-runtime-distribution-20261223:begin -->
 ## Published RuntimeSets - 2026-12-23
 
