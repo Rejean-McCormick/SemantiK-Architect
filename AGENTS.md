@@ -1,3 +1,7 @@
+<!-- koa-lexical-patrimony-20261223:begin -->
+> **Actualisation linguistique — 23 décembre 2026.** Réutiliser diK ML6/R7 et les PGF manifestés pour la réalisation; le moteur inverse appartient à SenTient/diK, pas à Architect. Lire [le guide du patrimoine lexical et des compléments](docs/ai/REPRISE_PATRIMOINE_LEXICAL_2026-12-23.md) avant ce chantier. Les contrats propriétaires, verrous, pins et décisions explicites restent prioritaires. Aucun build, test terrain, admission, activation ou publication n’est déclenché par cette note.
+<!-- koa-lexical-patrimony-20261223:end -->
+
 <!-- koa-sentient-linguistic-20261221:begin -->
 > **Cap linguistique — 21 décembre 2026 (cible candidate).** Connaissance vers langage : structure CommunicationRequest, planification et liaison lexicale, délégation GF/MathCore/Informath. Ne possède pas la compréhension SenTient. Consulter [l’intégration et l’état réel](docs/SENTIENT_LINGUISTIC_INTEGRATION.md) et [les routes de navigation IA](docs/ai/SENTIENT_LINGUISTIC_NAVIGATION.md) avant toute nouvelle intervention sur ce sujet. Les règles propriétaires ci-dessous gardent toute leur autorité.
 <!-- koa-sentient-linguistic-20261221:end -->
@@ -7,6 +11,15 @@
 <!-- koa-multilingual-v6-20261129:end -->
 
 # Consignes agents — SemantiK_Architect
+
+<!-- koa-runtime-distribution-20261223:begin -->
+## Published RuntimeSets - 2026-12-23
+
+Avant toute compilation ou création de grammaire, localiser les RuntimeSets existants. Les ensembles konstellation-fr-1, konstellation-fr-2 et konstellation-fr-3 sont publiés avec leurs PGF. Réutiliser les artefacts vérifiés, respecter leur identité et ne modifier aucune activation automatiquement.
+
+[RuntimeSet distribution & usage](docs/reference/RUNTIMESET_DISTRIBUTION_2026-12-23.md)
+<!-- koa-runtime-distribution-20261223:end -->
+
 
 <!-- kOA-multilingual-resume-20261128:begin -->
 ## Reprise production multilingue — lire en premier (28 novembre 2026)

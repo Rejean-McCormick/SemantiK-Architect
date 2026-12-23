@@ -1,5 +1,14 @@
 # Implementation Status
 
+<!-- koa-runtime-distribution-20261223:begin -->
+## Published RuntimeSets - 2026-12-23
+
+Operational update, 2026-12-23: three Konstellation FR RuntimeSets with real precompiled PGF files were published. Owner-reported native runtime validation and real GF conformance passed before distribution. The Informath candidate remains excluded. Existing historical evidence and normative release contracts are unchanged.
+
+[RuntimeSet distribution & usage](reference/RUNTIMESET_DISTRIBUTION_2026-12-23.md)
+<!-- koa-runtime-distribution-20261223:end -->
+
+
 Status: **informative / current repository state**
 
 The canonical SemantiK Architect v1 core is implemented in this repository.

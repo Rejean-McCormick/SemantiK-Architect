@@ -1,4 +1,17 @@
+<!-- koa-lexical-patrimony-20261223:begin -->
+> **Actualisation linguistique — 23 décembre 2026.** Réutiliser diK ML6/R7 et les PGF manifestés pour la réalisation; le moteur inverse appartient à SenTient/diK, pas à Architect. Lire [l’actualisation et les instructions de reprise](ai/REPRISE_PATRIMOINE_LEXICAL_2026-12-23.md) avant ce chantier. Les contrats propriétaires, verrous, pins et décisions explicites restent prioritaires. Aucun build, test terrain, admission, activation ou publication n’est déclenché par cette note.
+<!-- koa-lexical-patrimony-20261223:end -->
+
 # Start Here
+
+<!-- koa-runtime-distribution-20261223:begin -->
+## Published RuntimeSets - 2026-12-23
+
+The existing Konstellation FR RuntimeSets are now publicly distributed. Read the dated installation and usage guide before proposing additional runtime development.
+
+[RuntimeSet distribution & usage](reference/RUNTIMESET_DISTRIBUTION_2026-12-23.md)
+<!-- koa-runtime-distribution-20261223:end -->
+
 
 Status: **normative navigation**
 

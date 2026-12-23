@@ -9,6 +9,15 @@
 <!-- kOA Doc Server · Docs IA · lot 02 · rédaction dérivée d’une capture, à valider par le propriétaire -->
 # Navigation IA — SemantiK_Architect
 
+<!-- koa-runtime-distribution-20261223:begin -->
+## Published RuntimeSets - 2026-12-23
+
+Consulter en priorité la distribution des RuntimeSets et PGF existants avant toute intervention de réalisation Konstellation. Les trois ensembles FR sont téléchargeables sur GitHub.
+
+[RuntimeSet distribution & usage](../reference/RUNTIMESET_DISTRIBUTION_2026-12-23.md)
+<!-- koa-runtime-distribution-20261223:end -->
+
+
 <!-- kOA-multilingual-resume-20261128:begin -->
 ## Reprise production multilingue — lire en premier (28 novembre 2026)
 

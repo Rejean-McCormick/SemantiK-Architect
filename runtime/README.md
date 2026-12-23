@@ -1,5 +1,14 @@
 # Runtime artifacts
 
+<!-- koa-runtime-distribution-20261223:begin -->
+## Published RuntimeSets - 2026-12-23
+
+The three released Konstellation FR RuntimeSets are distributed through GitHub Releases. The archive includes the original PGF binaries and all referenced artifacts. Source checkout and runtime distribution remain separate.
+
+[RuntimeSet distribution & usage](../docs/reference/RUNTIMESET_DISTRIBUTION_2026-12-23.md)
+<!-- koa-runtime-distribution-20261223:end -->
+
+
 SemantiK Architect executes only immutable, released RuntimeSets. Source control does not ship a language runtime by default.
 
 A typical runtime directory is:

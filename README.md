@@ -8,6 +8,15 @@
 
 # SemantiK Architect 1.3.0-alpha.2 — ecosystem-aligned articulation
 
+<!-- koa-runtime-distribution-20261223:begin -->
+## Published RuntimeSets - 2026-12-23
+
+Three existing Konstellation French RuntimeSets, including precompiled PGF files, were published on December 23, 2026. See the distribution guide for verified installation, native execution and reproducibility.
+
+[RuntimeSet distribution & usage](docs/reference/RUNTIMESET_DISTRIBUTION_2026-12-23.md)
+<!-- koa-runtime-distribution-20261223:end -->
+
+
 SemantiK Architect is a deterministic semantic-to-human multilingual communication engine. The 1.3 alpha keeps the stable portable `kristal_state/6.0` articulation boundary, aligns it with Kristal/Kristall `7.0.0-draft.3.2`, and retains the first **mathematical communication profile**: MathKristal Formula IR is projected explicitly into the canonical semantic graph, planned as a mathematical articulation operation, and delegated to **Informath / MathCore / GF** for verbal realization.
 
 ## What 1.3 adds
