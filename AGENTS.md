@@ -54,3 +54,16 @@ Ce fichier est une **proposition de navigation** issue du snapshot du 20 novembr
 ## Interface fédérée diK V5.9 — règle additive candidate
 
 Ne jamais traiter `dik.federated-semantic-registry/0.1-candidate` comme une source d’autorité canonique ou une permission de publier. Toute identité locale exige `namespace_id+KQ/KP`; un Q/P Wikidata n’est qu’un alignement externe revu. Le précontrôle vérifie uniquement l’intégrité. Consulter `docs/22_DIK_FEDERATED_REGISTRY_READONLY.md`. Les contraintes propriétaire existantes prévalent.
+
+<!-- koa-informath-installation-20261223:begin -->
+## Informath 0.4 — disponibilité matérielle (2026-12-23)
+
+Informath 0.4 et ses deux PGF officiels sont installés dans
+Debian WSL, sans recompilation.
+
+Consulter [la localisation, les identités et les instructions de réutilisation](docs/reference/INFORMATH_0_4_INSTALLATION_2026-12-23.md)
+avant toute intervention sur la réalisation mathématique.
+
+Réutiliser l'adaptateur et le RuntimeSet candidat existants.
+Installation ne signifie ni conformité ni admission en production.
+<!-- koa-informath-installation-20261223:end -->

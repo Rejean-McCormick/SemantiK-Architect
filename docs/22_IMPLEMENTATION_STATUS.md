@@ -105,3 +105,16 @@ GF existant. Aucune publication. La recette Defluens v0.11 contrôle parité,
 empreintes, blocs et obligations; la conformité linguistique réelle reste à
 qualifier sur le poste Windows GF 3.12. Voir
 `docs/reference/DEFLUENS_CORE_QUALIFICATION_v011.md`.
+
+<!-- koa-informath-installation-20261223:begin -->
+## Informath 0.4 — disponibilité matérielle (2026-12-23)
+
+Informath 0.4 et ses deux PGF officiels sont installés dans
+Debian WSL, sans recompilation.
+
+Consulter [la localisation, les identités et les instructions de réutilisation](reference/INFORMATH_0_4_INSTALLATION_2026-12-23.md)
+avant toute intervention sur la réalisation mathématique.
+
+Réutiliser l'adaptateur et le RuntimeSet candidat existants.
+Installation ne signifie ni conformité ni admission en production.
+<!-- koa-informath-installation-20261223:end -->

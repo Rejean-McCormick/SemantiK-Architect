@@ -44,3 +44,16 @@ runtime/
 `activation.json` maps `language|profile` to one released RuntimeSet when multiple released sets coexist. Requests may instead pin `runtime_selector.runtime_set_id`.
 
 The bridge and lexical artifact formats are documented in `docs/reference/GF_BRIDGE_SPEC.md` and the JSON Schemas under `schemas/`.
+
+<!-- koa-informath-installation-20261223:begin -->
+## Informath 0.4 — disponibilité matérielle (2026-12-23)
+
+Informath 0.4 et ses deux PGF officiels sont installés dans
+Debian WSL, sans recompilation.
+
+Consulter [la localisation, les identités et les instructions de réutilisation](../docs/reference/INFORMATH_0_4_INSTALLATION_2026-12-23.md)
+avant toute intervention sur la réalisation mathématique.
+
+Réutiliser l'adaptateur et le RuntimeSet candidat existants.
+Installation ne signifie ni conformité ni admission en production.
+<!-- koa-informath-installation-20261223:end -->

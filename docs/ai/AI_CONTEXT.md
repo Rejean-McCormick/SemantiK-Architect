@@ -80,3 +80,16 @@ S’il y a une dépendance Kristal, lire la révision du Framework et le profil 
 ## Multilingual alignment — 2026-11-26
 
 Read the [dated owner-context addendum](MULTILINGUAL_ALIGNMENT_2026-11-26.md). It records the observed scope, authority and pending gates; it does not replace owner contracts or certify current code.
+
+<!-- koa-informath-installation-20261223:begin -->
+## Informath 0.4 — disponibilité matérielle (2026-12-23)
+
+Informath 0.4 et ses deux PGF officiels sont installés dans
+Debian WSL, sans recompilation.
+
+Consulter [la localisation, les identités et les instructions de réutilisation](../reference/INFORMATH_0_4_INSTALLATION_2026-12-23.md)
+avant toute intervention sur la réalisation mathématique.
+
+Réutiliser l'adaptateur et le RuntimeSet candidat existants.
+Installation ne signifie ni conformité ni admission en production.
+<!-- koa-informath-installation-20261223:end -->
