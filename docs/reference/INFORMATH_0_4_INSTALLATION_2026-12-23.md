@@ -163,3 +163,9 @@ Aucune activation automatique.
 - Aucune exécution fonctionnelle d'Informath.
 - Aucune modification des manifestes SemantiK.
 - Aucune activation de runtime.
+
+<!-- koa-informath-native-context-candidate-20261223:begin -->
+## Informath native context — candidate 2
+
+See [the new candidate composition and its limits](../../runtime/math-informath-candidate-2/README.md). Reuse the verified upstream binaries and PGFs. Candidate 1 remains immutable. Candidate 2 uses native Dedukti context, an explicit symbol dependency order and pinned runtime identities. No production admission or activation.
+<!-- koa-informath-native-context-candidate-20261223:end -->

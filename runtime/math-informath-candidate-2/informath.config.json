@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.1",
+  "informath_version": "0.4",
+  "executable": "RunInformath",
+  "language_codes": {
+    "en": "Eng",
+    "fr": "Fre",
+    "de": "Ger",
+    "sv": "Swe"
+  },
+  "base_args": [],
+  "pure_args": [],
+  "natural_args": [
+    "-variations",
+    "-synonyms=1",
+    "-symbolics=0"
+  ],
+  "timeout_seconds": 20,
+  "native_context": {
+    "source_commit": "cb11ebc4cf62d3563b547800b6e445c981f1178f",
+    "executable_sha256": "6af77fc8bdb1d092fe2c2f8c8a52341fc9c2e28268674900346554202ca60872",
+    "root_files": {
+      "share/InformathEng.pgf": "5393336eaa4578d7f0c21437e2f29d818c7e9bdc4dffa5a4dec1c2249db7797c",
+      "share/InformathFull.pgf": "3b586e68ba114b09b2f956a434de19bef5db43bdaf87f85f3a202e23b22973ad",
+      "share/baseconstants.dk": "13eddee5dbac3f8631b30b32ed91051ad07361553dfbf62e985233fce94762e1",
+      "share/baseconstants.dkgf": "58639d62e0b2e39570da18ec70bccbad62b056d5d0bc77ea79fe92cb7a1cffc5"
+    }
+  }
+}

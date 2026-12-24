@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.1",
+  "registry_id": "mathkristal-euler-informath-2",
+  "source_refs": [
+    "MathKristal Formula IR 1.0.0",
+    "Informath symbol-table contract",
+    "Informath 0.4 upstream cb11ebc4cf62d3563b547800b6e445c981f1178f; candidate diagnostic 2026-12-23"
+  ],
+  "symbols": {
+    "urn:mathkristal:number-system:C": {
+      "dedukti_id": "Complex",
+      "dedukti_declaration": "Complex : Set",
+      "gf_mapping": "\"complex number\"",
+      "dedukti_dependencies": []
+    },
+    "urn:mathkristal:number:imaginary-unit": {
+      "dedukti_id": "imaginary_unit",
+      "dedukti_declaration": "imaginary_unit : Elem Complex",
+      "gf_mapping": "\"the imaginary unit\"",
+      "dedukti_dependencies": [
+        "urn:mathkristal:number-system:C"
+      ]
+    },
+    "urn:mathkristal:operation:multiplication": {
+      "dedukti_id": "times_complex",
+      "dedukti_declaration": "times_complex : Elem Complex -> Elem Complex -> Elem Complex",
+      "gf_mapping": "\"the product of #1 and #2\"",
+      "openmath_ref": "arith1.times",
+      "dedukti_dependencies": [
+        "urn:mathkristal:number-system:C"
+      ]
+    },
+    "urn:mathkristal:operation:addition": {
+      "dedukti_id": "plus_complex",
+      "dedukti_declaration": "plus_complex : Elem Complex -> Elem Complex -> Elem Complex",
+      "gf_mapping": "\"the sum of #1 and #2\"",
+      "openmath_ref": "arith1.plus",
+      "dedukti_dependencies": [
+        "urn:mathkristal:number-system:C"
+      ]
+    },
+    "urn:mathkristal:function:complex-exponential": {
+      "dedukti_id": "complex_exp",
+      "dedukti_declaration": "complex_exp : Elem Complex -> Elem Complex",
+      "gf_mapping": "\"the exponential of #1\"",
+      "dedukti_dependencies": [
+        "urn:mathkristal:number-system:C"
+      ]
+    },
+    "urn:mathkristal:function:cosine": {
+      "dedukti_id": "cosine",
+      "dedukti_declaration": "cosine : Elem Complex -> Elem Complex",
+      "gf_mapping": "\"the cosine of #1\"",
+      "dedukti_dependencies": [
+        "urn:mathkristal:number-system:C"
+      ]
+    },
+    "urn:mathkristal:function:sine": {
+      "dedukti_id": "sine",
+      "dedukti_declaration": "sine : Elem Complex -> Elem Complex",
+      "gf_mapping": "\"the sine of #1\"",
+      "dedukti_dependencies": [
+        "urn:mathkristal:number-system:C"
+      ]
+    },
+    "urn:mathkristal:relation:equality": {
+      "dedukti_id": "EqComplex",
+      "dedukti_declaration": "EqComplex : Elem Complex -> Elem Complex -> Prop",
+      "gf_mapping": "\"#1 is equal to #2\"",
+      "dedukti_dependencies": [
+        "urn:mathkristal:number-system:C"
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "runtime_set_id": "math-informath-candidate-2",
+  "sa_version_range": ">=1.0,<2.0",
+  "sa_gf_contract_version": "1.0",
+  "gf_version": "Informath-managed",
+  "rgl_identity": "Informath 0.4 native context candidate; upstream cb11ebc4cf62d3563b547800b6e445c981f1178f",
+  "artifacts": [
+    {
+      "artifact_type": "other",
+      "artifact_id": "capability-profile-math-pure-1",
+      "sha256": "ef3b47211576b8484b6b742f472aaca5f5dd0eb4ea0e8ce59c49a6e2d94e9f6a",
+      "path": "profile.json",
+      "provenance_ref": "profile:math-pure-1"
+    },
+    {
+      "artifact_type": "other",
+      "artifact_id": "informath-config-0.4-native-context",
+      "sha256": "a7d9273131f4b7b6d4d8a9659fc3d62ce65a18ac87c4e587ef8bcfc118834bf9",
+      "path": "informath.config.json",
+      "provenance_ref": "profile:math-pure-1"
+    },
+    {
+      "artifact_type": "other",
+      "artifact_id": "math-symbol-registry-euler-2",
+      "sha256": "277036b25e7214fa5a1fb9940757e781479566374d002dc37d678d0d25d1db24",
+      "path": "math-symbol-registry.json",
+      "provenance_ref": "profile:math-pure-1"
+    },
+    {
+      "artifact_type": "other",
+      "artifact_id": "capability-profile-math-natural-1",
+      "sha256": "65bd5031557d79ffbc419e32d0503d53fe2b8194482e4ce250cf6088d3085ec6",
+      "path": "profile-natural.json",
+      "provenance_ref": "profile:math-natural-1"
+    }
+  ],
+  "capability_manifest_ref": "capabilities.json",
+  "conformance_evidence_refs": [],
+  "status": "CANDIDATE",
+  "capability_manifest_sha256": "70deed845f20fcdf5a0fa78beab5f5f771e3e4971cb6a03331b38051dcdd2f84",
+  "conformance_evidence_sha256": {},
+  "lexical_policy": {
+    "policy_version": "1.0",
+    "precedence": [
+      "request_override",
+      "domain",
+      "project",
+      "wikidata",
+      "gf_generic"
+    ],
+    "default_source_kind": "project",
+    "equal_precedence_conflict": "fail"
+  }
+}

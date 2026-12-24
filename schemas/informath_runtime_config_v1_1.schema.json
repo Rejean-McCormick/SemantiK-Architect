@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:semantik-architect:schema:informath-runtime-config:1.1",
+  "title": "Informath Runtime Config v1.1 (native context candidate)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "informath_version",
+    "executable",
+    "language_codes",
+    "base_args",
+    "pure_args",
+    "natural_args",
+    "native_context"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "informath_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "executable": {
+      "type": "string",
+      "minLength": 1
+    },
+    "informath_root": {
+      "type": "string"
+    },
+    "language_codes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 2
+      }
+    },
+    "base_args": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pure_args": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "natural_args": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "timeout_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "native_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "executable_sha256",
+        "root_files",
+        "source_commit"
+      ],
+      "properties": {
+        "executable_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "root_files": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "share/baseconstants.dk",
+            "share/baseconstants.dkgf",
+            "share/InformathEng.pgf",
+            "share/InformathFull.pgf"
+          ],
+          "properties": {
+            "share/baseconstants.dk": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "share/baseconstants.dkgf": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "share/InformathEng.pgf": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "share/InformathFull.pgf": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    }
+  }
+}
