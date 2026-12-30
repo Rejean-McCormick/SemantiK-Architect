@@ -10,6 +10,21 @@
     "en": {
       "profile_id": "defluens-core-en-1",
       "concrete": "DefluensCoreEng"
+    },
+    "hr": {
+      "profile_id": "defluens-core-hr-1",
+      "concrete": "DefluensCoreHrv",
+      "locale": "hr-HR"
+    },
+    "ru": {
+      "profile_id": "defluens-core-ru-1",
+      "concrete": "DefluensCoreRus",
+      "locale": "ru-RU"
+    },
+    "el": {
+      "profile_id": "defluens-core-el-1",
+      "concrete": "DefluensCoreGre",
+      "locale": "el-GR"
     }
   },
   "subjects": [
@@ -103,5 +118,5 @@
       "label_en": "Directive"
     }
   },
-  "notice": "Bounded development vocabulary; no RGL/SA release, no free-text understanding; 14-language WordBench probes remain distinct."
+  "notice": "Bounded development vocabulary. The practical WordBench probes and linguistic review have their own evidence."
 }

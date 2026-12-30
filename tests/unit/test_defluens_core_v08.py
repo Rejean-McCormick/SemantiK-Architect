@@ -20,11 +20,12 @@ def candidate(tmp_path,lang):
         shutil.copy2(SOURCE/src,tmp_path/dst)
     (tmp_path/'grammar.pgf').write_bytes(b'NOT_REAL_GF')
     sha=lambda name:hashlib.sha256((tmp_path/name).read_bytes()).hexdigest()
-    lock={'schema_version':'1.0','runtime_set_id':rid,'language':lang,'profile_id':rid,'concrete':'DefluensCoreFre' if lang=='fr' else 'DefluensCoreEng','sa_gf_contract_version':'1.0','inputs':{x:sha(x) for x in ('grammar.pgf','bridge.json','lexicon.json','profile.json','conformance.suite.json')}}
+    concrete = catalog()['languages'][lang]['concrete']
+    lock={'schema_version':'1.0','runtime_set_id':rid,'language':lang,'profile_id':rid,'concrete':concrete,'sa_gf_contract_version':'1.0','inputs':{x:sha(x) for x in ('grammar.pgf','bridge.json','lexicon.json','profile.json','conformance.suite.json')}}
     (tmp_path/'pipeline.lock.json').write_text(json.dumps(lock))
     return CandidateConformance(tmp_path,rid)
 
-@pytest.mark.parametrize('lang',['fr','en'])
+@pytest.mark.parametrize('lang', ['fr', 'en', 'hr', 'ru', 'el'])
 @pytest.mark.parametrize('intent',list(catalog()['intents']))
 def test_all_six_semantic_families_build_gf_expression(lang,intent,tmp_path):
     spec=catalog()['intents'][intent]
@@ -48,7 +49,7 @@ def test_all_six_semantic_families_build_gf_expression(lang,intent,tmp_path):
     assert 'Negative_Polarity' in expression
     assert 'Past_Time' in expression if intent!='directive' else 'Past_Time' not in expression
 
-@pytest.mark.parametrize('lang',['fr','en'])
+@pytest.mark.parametrize('lang', ['fr', 'en', 'hr', 'ru', 'el'])
 def test_composition_preserves_obligation_and_order(lang,tmp_path):
     request=compose_core_request({'language':lang,'items':[
         {'intent':'attribute','subject':'mira','concept':'ready'},

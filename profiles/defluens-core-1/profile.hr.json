@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "defluens-core-hr",
+  "profile_version": 1,
+  "required_operations": [
+    "clause.copular_attribute",
+    "clause.copular_classification",
+    "clause.intransitive_event",
+    "clause.transitive_event",
+    "clause.locative",
+    "directive.action"
+  ],
+  "required_features": [
+    "polarity",
+    "qualifier.tense"
+  ],
+  "required_block_kinds": [
+    "utterance"
+  ],
+  "test_suite_ref": "suite:defluens-core-hr-1-candidate",
+  "notes": "Candidate semantic core with six operation families, bounded lexical resources, tense excluded for directives. Pending human linguistic review."
+}

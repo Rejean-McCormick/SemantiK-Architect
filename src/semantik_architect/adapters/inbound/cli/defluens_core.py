@@ -70,11 +70,12 @@ def compose_core_request(recipe: dict) -> dict:
                            'polarity':polar,'qualifiers':qualifiers})
         obligations.append({'obligation_id':f'o{idx}','semantic_refs':[sid],
                             'force':'DIRECT' if intent=='directive' else 'PRESENT','ordering':'FIXED'})
-    runtime=f'defluens-core-{lang}-1'
+    language_entry = c['languages'][lang]
+    runtime = language_entry['profile_id']
     result={'schema_version':'1.0',
       'semantic_graph':{'graph_id':'g:defluens-core','nodes':nodes,'statements':statements},
       'obligations':obligations,'supporting_context':[],
-      'context':{'target_language':lang,'target_locale': 'fr-CA' if lang=='fr' else 'en-CA',
+      'context':{'target_language':lang,'target_locale': language_entry.get('locale', f'{lang}-CA'),
                  'channel':'offline-build','register':'encyclopedic'},
       'constraints':{'allowed_block_kinds':['utterance'],'opening_policy':'forbidden',
                      'closing_policy':'forbidden','list_policy':'forbidden','output_format':'structured'},
