@@ -70,6 +70,12 @@ CommunicationResult + coverage + RuntimeSet identity
 
 There is still one application pipeline. Only the realization adapter is specialized by an explicit operation/profile; no semantic or grammatical fallback is inferred at runtime.
 
+## Official Defluens practical language support
+
+The `defluens-practical-1` family supports 20 languages for the 15 practical communication intents. Use `semantik-architect defluens-practical-catalog` for the supported locales, GF concretes and exact per-language profile IDs, and `semantik-architect defluens-practical-request --help` for the language and intent selectors.
+
+The 300 realizations passed the private GF → SemantiK → Spek replay. RuntimeSet activation is checked per installation with `semantik-runtime-orchestrator inspect-profile`. The December qualification recorded 20 successful plans. The production review and activation gates are pending. [Practical profile and evidence](docs/25_DEFLUENS_PRACTICAL_HANDOFF.md)
+
 ## MathKristal integration
 
 SemantiK Architect does not parse LaTeX to guess mathematics. It consumes a structure-first Formula IR through:

@@ -39,12 +39,31 @@ V1_OPERATIONS: tuple[OperationDefinition, ...] = (
 
 V1_OPERATION_IDS = frozenset(item.operation_id for item in V1_OPERATIONS)
 
+PRACTICAL_OPERATIONS = (
+    OperationDefinition("clause.real_condition", (
+        "antecedent_agent", "antecedent_predicate", "consequent_agent", "consequent_predicate",
+    )),
+    OperationDefinition("clause.attributed_proposition", (
+        "speaker", "report_predicate", "embedded_entity", "embedded_attribute",
+    )),
+    OperationDefinition("directive.conditional_action", ("predicate", "antecedent_agent", "antecedent_predicate")),
+)
+PRACTICAL_OPERATION_IDS = frozenset(item.operation_id for item in PRACTICAL_OPERATIONS)
+
+
+def operation_ids_for_contract(contract_version: str) -> frozenset[str]:
+    if contract_version == "1.0":
+        return V1_OPERATION_IDS
+    if contract_version == "1.1":
+        return V1_OPERATION_IDS | PRACTICAL_OPERATION_IDS
+    raise ValueError(f"Unsupported SA↔GF contract version: {contract_version}")
+
 
 def require_known_operation(operation_id: str) -> str:
-    if operation_id not in V1_OPERATION_IDS:
+    if operation_id not in V1_OPERATION_IDS and operation_id not in PRACTICAL_OPERATION_IDS:
         raise SemantikArchitectError(
             "SA-LANG-003",
-            f"Unknown SA↔GF v1 operation: {operation_id}",
+            f"Unknown SA↔GF operation: {operation_id}",
             details={"operation_id": operation_id},
         )
     return operation_id

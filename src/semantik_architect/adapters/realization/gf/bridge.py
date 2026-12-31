@@ -10,7 +10,7 @@ from ....application.ports.runtime_catalog import RuntimeSetDescriptor, RuntimeA
 from ....domain.language.language_plan import LanguagePlan
 from ....domain.language.lexical import LexicalBindingSet, LexicalBinding
 from ....domain.errors import SemantikArchitectError
-from ....domain.language.operations import V1_OPERATION_IDS
+from ....domain.language.operations import operation_ids_for_contract
 from .pgf_runtime import PgfRuntime, PgfRuntimeUnavailableError, PgfConcreteLanguageNotFoundError
 
 _PLACEHOLDER_RE=re.compile(r"\{([A-Za-z][A-Za-z0-9_.-]*)\}")
@@ -36,6 +36,8 @@ class GfBridgeSpec:
     @classmethod
     def from_dict(cls,data:Mapping[str,Any])->"GfBridgeSpec":
         if data.get('schema_version')!='1.0': raise ValueError('Unsupported GF bridge spec schema')
+        contract_version = str(data['contract_version'])
+        known_operations = operation_ids_for_contract(contract_version)
         ops={}
         for op_id,raw in (data.get('operations') or {}).items():
             variants=[]
@@ -46,10 +48,10 @@ class GfBridgeSpec:
             if not variants: raise ValueError(f'Bridge operation {op_id} has no expression variants')
             # most-specific first so optional adjunct-aware variants win deterministically
             variants.sort(key=lambda v:(len(v.requires),v.expression),reverse=True)
-            if str(op_id) not in V1_OPERATION_IDS:
-                raise ValueError(f'Unknown SA↔GF v1 operation in bridge: {op_id}')
+            if str(op_id) not in known_operations:
+                raise ValueError(f'Unknown SA↔GF {contract_version} operation in bridge: {op_id}')
             ops[str(op_id)]=BridgeOperation(str(op_id),tuple(variants))
-        return cls(str(data['contract_version']),ops,{str(k):{str(vk):str(vv) for vk,vv in dict(v).items()} for k,v in dict(data.get('feature_values') or {}).items()})
+        return cls(contract_version,ops,{str(k):{str(vk):str(vv) for vk,vv in dict(v).items()} for k,v in dict(data.get('feature_values') or {}).items()})
 
 class GfBridgeRealizer:
     """Versioned SA↔GF adapter driven by an immutable bridge-spec artifact."""

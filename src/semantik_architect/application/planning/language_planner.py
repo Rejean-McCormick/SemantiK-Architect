@@ -12,11 +12,12 @@ from ...domain.semantics.statements import SemanticStatement
 from ...domain.semantics.nodes import CollectionValue, ConceptRef
 from ...domain.semantics.references import local_name
 from ...domain.errors import SemantikArchitectError
-from ...domain.language.operations import require_known_operation
+from ...domain.language.operations import PRACTICAL_OPERATIONS, require_known_operation
 
 _AGENT={"agent","actor","subject","speaker"}; _PATIENT={"patient","object","theme"}; _RECIPIENT={"recipient","goal","beneficiary"}
 _LOCATION={"location","place"}; _POSSESSOR={"possessor","owner"}; _POSSESSED={"possessed","possession"}; _ATTRIBUTE={"attribute","quality","descriptor"}; _CLASS={"class","type","category"}
 _EVENT_TYPE={"event_type","action","predicate"}; _TIME={"time","deadline","date","when"}; _CONTACT={"contact"}; _VALUE={"value"}; _HOLDER={"holder"}
+_PRACTICAL_ROLES = {operation.operation_id: set(operation.semantic_roles) for operation in PRACTICAL_OPERATIONS}
 
 
 def _roles(stmt:SemanticStatement)->dict[str,str]:
@@ -133,12 +134,19 @@ class GenericLanguagePlanner:
             raise SemantikArchitectError("SA-LANG-003",f"Invalid planning hint binding in {stmt.id}",request_id=request.request_id)
         roles={str(k):resolve(v) for k,v in role_hint.items()}
         slots={str(k):resolve(v) for k,v in slot_hint.items()}
+        qualifier_features = self._qualifier_features(request, stmt)
+        exact_roles = _PRACTICAL_ROLES.get(operation_id)
+        if exact_roles is not None and (rm.keys() != exact_roles or len(stmt.arguments) != len(exact_roles)
+                                        or roles != rm or slots != rm or feature_hint
+                                        or len(qualifier_features) != len(stmt.qualifiers)):
+            raise SemantikArchitectError("SA-LANG-003", "Practical scope requires an exact semantic frame",
+                                        request_id=request.request_id, details={"operation_id": operation_id})
         if not slots:
             slots=dict(roles)
             if "predicate" not in slots:
                 event=_first(rm,_EVENT_TYPE)
                 slots["predicate"]=event or stmt.predicate_ref
-        features={"polarity":stmt.polarity,**self._context_features(request),**self._qualifier_features(request,stmt),**{str(k):v for k,v in feature_hint.items()}}
+        features={"polarity":stmt.polarity,**self._context_features(request),**qualifier_features,**{str(k):v for k,v in feature_hint.items()}}
         self._add_attachment_slots(request,attachments,roles,slots,features)
         return OperationChoice(operation_id,roles,slots,features)
 

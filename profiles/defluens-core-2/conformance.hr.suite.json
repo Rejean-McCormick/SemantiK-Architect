@@ -1,0 +1,1974 @@
+{
+  "schema_version": "1.0",
+  "suite_id": "suite:defluens-core-hr-2-candidate",
+  "runtime_set_id": "defluens-core-hr-2",
+  "language": "hr",
+  "capability_profile": "defluens-core-hr-2",
+  "cases": [
+    {
+      "case_id": "attribute-base",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:attribute-ready"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "present"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-attribute",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:attribute",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:c7ef5c720f775b300cadf481f8315d2984ae8cb88c9b7676b833651139bd67bd"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "classification-base",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-noa"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:classification-guide"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "past"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-classification",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:class",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "negative",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:2450fc2bec446268143840343efa9335b5526079fdbfd48356c0f7cdb8eb87bc"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "event-base",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:event-work"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "present"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-event",
+              "arguments": [
+                {
+                  "role_ref": "role:agent",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:03bc075132621d7e6abac6f6aaf8a5503ebf141dfc0b88eca6af6085ef8d9cb8"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "transitive-base",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-noa"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:transitive-carry"
+            },
+            {
+              "id": "n1_object",
+              "kind": "entity_ref",
+              "external_ref": "defluens:object-book"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "present"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-transitive",
+              "arguments": [
+                {
+                  "role_ref": "role:agent",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n1_concept"
+                },
+                {
+                  "role_ref": "role:patient",
+                  "value_id": "n1_object"
+                }
+              ],
+              "polarity": "negative",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:13e5d59feadc411320f21dcc85f99f83816dc4cd698cf6b3f8cbee7e85d32d83"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "location-base",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:location-here"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "past"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-location",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:location",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:a4b1ccda2cb5863f9bd53bc7c9d3a22f1769813b27d344a6c1927938c6b55b7e"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "directive-base",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:directive-wait"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-directive",
+              "arguments": [
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "negative",
+              "qualifiers": []
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "DIRECT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:470da73d8459da73679d0c9c7af45ce0200c55045cdb4047d39e71198017387e"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "multi-block",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:attribute-ready"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "present"
+            },
+            {
+              "id": "n2_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-lea"
+            },
+            {
+              "id": "n2_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:event-work"
+            },
+            {
+              "id": "n2_tense",
+              "kind": "literal",
+              "value": "past"
+            },
+            {
+              "id": "n3_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-noa"
+            },
+            {
+              "id": "n3_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:location-here"
+            },
+            {
+              "id": "n3_tense",
+              "kind": "literal",
+              "value": "future"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-attribute",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:attribute",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "negative",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            },
+            {
+              "id": "s2",
+              "predicate_ref": "defluens:relation-event",
+              "arguments": [
+                {
+                  "role_ref": "role:agent",
+                  "value_id": "n2_subject"
+                },
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n2_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n2_tense"
+                }
+              ]
+            },
+            {
+              "id": "s3",
+              "predicate_ref": "defluens:relation-location",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n3_subject"
+                },
+                {
+                  "role_ref": "role:location",
+                  "value_id": "n3_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n3_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          },
+          {
+            "obligation_id": "o2",
+            "semantic_refs": [
+              "s2"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          },
+          {
+            "obligation_id": "o3",
+            "semantic_refs": [
+              "s3"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:2431955478e0d4ded1be182f86b6dfdc42977d6925f26556ff3e218f83e23151"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "attribute-past",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:attribute-ready"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "past"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-attribute",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:attribute",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:021cfc58e739976e7347c732c03902294c792add3b0b7b786d53976c3259633a"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "attribute-future-negative",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-lea"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:attribute-calm"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "future"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-attribute",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:attribute",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "negative",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:7233cddae3b2a01046d4ee286676b700f00d946b0299178bd36dbca6a2894474"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "classification-feminine",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-lea"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:classification-artist"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "present"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-classification",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:class",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:cc1053e676e7767530c5046a30cc79bf9e9e2fe4153a82685c113b68cab6bc32"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "event-future",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-noa"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:event-work"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "future"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-event",
+              "arguments": [
+                {
+                  "role_ref": "role:agent",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:04f9e910acdc2da6e691416346ef9a5b130c7982771c2a63329357fe4432a1d2"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "event-present-negative",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:event-speak"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "present"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-event",
+              "arguments": [
+                {
+                  "role_ref": "role:agent",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "negative",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:67b57bb9a4f2517454c6a79e0610e78da73d417c120555c7fa7f93e1974781cd"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "transitive-past",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:transitive-carry"
+            },
+            {
+              "id": "n1_object",
+              "kind": "entity_ref",
+              "external_ref": "defluens:object-book"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "past"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-transitive",
+              "arguments": [
+                {
+                  "role_ref": "role:agent",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n1_concept"
+                },
+                {
+                  "role_ref": "role:patient",
+                  "value_id": "n1_object"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:1c2455d55ab2ad86a6a58dd8bd1228c7829ff262042a82cd727b549da8a4b5e8"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "location-present",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-lea"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:location-in_paris"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "present"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-location",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:location",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:6dc93ca5265fb3ba395c36f3514d7b1ebf3abb9643ceef884a8842ad2b0d2cb5"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "directive-positive",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:directive-wait"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-directive",
+              "arguments": [
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": []
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "DIRECT",
+            "ordering": "FIXED"
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:bf1d3738510680523f129cee87f0a6c08f84f4ef24627bf290da88e1df33d43f"
+      },
+      "expected": {}
+    },
+    {
+      "case_id": "factual-present",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:attribute-ready"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "present"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-attribute",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:attribute",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ],
+              "source_refs": [
+                "wordbench:practical-generation-v1:hr:factual-present"
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED",
+            "source_refs": [
+              "wordbench:practical-generation-v1:hr:factual-present"
+            ]
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:3312a58cfaadd4bf0d66fdea8c81162eeaf185bf207088e941df61392ff01e8a"
+      },
+      "expected": {
+        "coverage_complete": true,
+        "plain_text": "Mira je spremna"
+      }
+    },
+    {
+      "case_id": "factual-negation",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:attribute-ready"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "present"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-attribute",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:attribute",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "negative",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ],
+              "source_refs": [
+                "wordbench:practical-generation-v1:hr:factual-negation"
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED",
+            "source_refs": [
+              "wordbench:practical-generation-v1:hr:factual-negation"
+            ]
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:dd9ab000b254c517ea48e08a56cebc5db3fb2d47cf8c28cd253f8586a975135a"
+      },
+      "expected": {
+        "coverage_complete": true,
+        "plain_text": "Mira nije spremna"
+      }
+    },
+    {
+      "case_id": "instruction",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:directive-wait"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-directive",
+              "arguments": [
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [],
+              "source_refs": [
+                "wordbench:practical-generation-v1:hr:instruction"
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "DIRECT",
+            "ordering": "FIXED",
+            "source_refs": [
+              "wordbench:practical-generation-v1:hr:instruction"
+            ]
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:fd61d26709386a15eba6629f3f9156210c01e23ecfff783c1ab1a0a91f6a6d6e"
+      },
+      "expected": {
+        "coverage_complete": true,
+        "plain_text": "Čekaj"
+      }
+    },
+    {
+      "case_id": "prohibition",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:directive-wait"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-directive",
+              "arguments": [
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "negative",
+              "qualifiers": [],
+              "source_refs": [
+                "wordbench:practical-generation-v1:hr:prohibition"
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "DIRECT",
+            "ordering": "FIXED",
+            "source_refs": [
+              "wordbench:practical-generation-v1:hr:prohibition"
+            ]
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:d514cb0c3d2b7b7575150f6c84c26aa151fb0d8eb0cde0f9044250222521651b"
+      },
+      "expected": {
+        "coverage_complete": true,
+        "plain_text": "Nemoj čekati"
+      }
+    },
+    {
+      "case_id": "past-state",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:attribute-tired"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "past"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-attribute",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:attribute",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ],
+              "source_refs": [
+                "wordbench:practical-generation-v1:hr:past-state"
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED",
+            "source_refs": [
+              "wordbench:practical-generation-v1:hr:past-state"
+            ]
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:2f6d3f9834dd2b75f5f2a3111a9774a828d2973bebaeb40d9c643a2c88a74339"
+      },
+      "expected": {
+        "coverage_complete": true,
+        "plain_text": "Mira je bila umorna"
+      }
+    },
+    {
+      "case_id": "past-event",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:event-arrive"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "past"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-event",
+              "arguments": [
+                {
+                  "role_ref": "role:agent",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ],
+              "source_refs": [
+                "wordbench:practical-generation-v1:hr:past-event"
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED",
+            "source_refs": [
+              "wordbench:practical-generation-v1:hr:past-event"
+            ]
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:1054d4faa175c263bb4bb337e59813cb62839acea1440f941bf3be87ed9a9def"
+      },
+      "expected": {
+        "coverage_complete": true,
+        "plain_text": "Mira je stigla"
+      }
+    },
+    {
+      "case_id": "future-reference",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:event-return"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "future"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-event",
+              "arguments": [
+                {
+                  "role_ref": "role:agent",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:predicate",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ],
+              "source_refs": [
+                "wordbench:practical-generation-v1:hr:future-reference"
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED",
+            "source_refs": [
+              "wordbench:practical-generation-v1:hr:future-reference"
+            ]
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:6011b5c986eb837c16138b40906c44a9434113868fb018516aeaf3ecfe8fe42a"
+      },
+      "expected": {
+        "coverage_complete": true,
+        "plain_text": "Mira će se vratiti"
+      }
+    },
+    {
+      "case_id": "location",
+      "request": {
+        "schema_version": "1.0",
+        "semantic_graph": {
+          "graph_id": "g:defluens-core",
+          "nodes": [
+            {
+              "id": "n1_subject",
+              "kind": "entity_ref",
+              "external_ref": "defluens:subject-mira"
+            },
+            {
+              "id": "n1_concept",
+              "kind": "concept_ref",
+              "concept_ref": "defluens:location-in_house"
+            },
+            {
+              "id": "n1_tense",
+              "kind": "literal",
+              "value": "present"
+            }
+          ],
+          "statements": [
+            {
+              "id": "s1",
+              "predicate_ref": "defluens:relation-location",
+              "arguments": [
+                {
+                  "role_ref": "role:entity",
+                  "value_id": "n1_subject"
+                },
+                {
+                  "role_ref": "role:location",
+                  "value_id": "n1_concept"
+                }
+              ],
+              "polarity": "positive",
+              "qualifiers": [
+                {
+                  "qualifier_ref": "qualifier:tense",
+                  "value_id": "n1_tense"
+                }
+              ],
+              "source_refs": [
+                "wordbench:practical-generation-v1:hr:location"
+              ]
+            }
+          ]
+        },
+        "obligations": [
+          {
+            "obligation_id": "o1",
+            "semantic_refs": [
+              "s1"
+            ],
+            "force": "PRESENT",
+            "ordering": "FIXED",
+            "source_refs": [
+              "wordbench:practical-generation-v1:hr:location"
+            ]
+          }
+        ],
+        "supporting_context": [],
+        "context": {
+          "target_language": "hr",
+          "target_locale": "hr-HR",
+          "channel": "offline-build",
+          "register": "encyclopedic"
+        },
+        "constraints": {
+          "allowed_block_kinds": [
+            "utterance"
+          ],
+          "opening_policy": "forbidden",
+          "closing_policy": "forbidden",
+          "list_policy": "forbidden",
+          "output_format": "structured"
+        },
+        "capability_profile": "defluens-core-hr-2",
+        "runtime_selector": {
+          "runtime_set_id": "defluens-core-hr-2"
+        },
+        "request_id": "sha256:d94dbcc51ff469f80eb38b39263c580657eb51c29f4935aeb0d2c0f0675b532e"
+      },
+      "expected": {
+        "coverage_complete": true,
+        "plain_text": "Mira je u kući"
+      }
+    }
+  ]
+}

@@ -99,6 +99,18 @@ The executable v1 adapter format is defined in `reference/GF_BRIDGE_SPEC.md` and
 
 The v1 operation registry includes non-factual `discourse.greeting` and `discourse.closing` operations for required bounded framing. They carry no domain claim and do not discharge business obligations.
 
+## Defluens practical bridge 1.1 (candidate)
+
+The candidate bridge adds `clause.real_condition`, `clause.attributed_proposition` and `directive.conditional_action`. The `1.0` bridge retains its own operation catalog. A runtime using the additions declares `sa_gf_contract_version: "1.1"` and uses a bridge pinned to the same version.
+
+| Operation | Semantic frame |
+| --- | --- |
+| `clause.real_condition` | Antecedent agent and predicate, consequent agent and predicate. The antecedent polarity is explicit; the consequent carries tense and polarity. This profile uses a present real antecedent. |
+| `clause.attributed_proposition` | Speaker and report predicate, embedded entity and attribute. Embedded and report clauses carry their own polarity and tense. |
+| `directive.conditional_action` | Directive predicate, antecedent agent and predicate, and independent directive and antecedent polarities. The antecedent is present in this profile. |
+
+The bridge also supports the practical completed past, an explicit temporal anchor, potential and obligation modals, and a counted patient via existing clause families. Each named feature is encoded into GF or selected by an exact bridge condition. An unmatched feature or lexical slot fails the bridge check. The counted profile currently supports one, two and three. These are candidate capabilities within the practical WordBench profile.
+
 ## Mathematical realization extension (ADR-0014)
 
 `math.informalize_formula` is an admitted additive operation in the SemantiK operation registry, but its canonical backend is **Informath**, not the generic SA↔GF bridge specification. Informath owns the MathCore/Informath abstract syntax and delegates final multilingual grammar to GF/RGL.

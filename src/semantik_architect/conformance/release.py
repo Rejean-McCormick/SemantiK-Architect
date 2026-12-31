@@ -6,7 +6,7 @@ from typing import Any
 
 from ..adapters.runtime.filesystem.capabilities import ManifestCapabilityAdapter
 from ..application.ports.runtime_catalog import RuntimeCatalogPort
-from ..domain.language.operations import V1_OPERATION_IDS
+from ..domain.language.operations import operation_ids_for_contract
 from ..adapters.lexical.local_lexicon import RuntimeJsonLexiconAdapter
 
 _MATH_OPERATIONS = frozenset({"math.informalize_formula"})
@@ -94,7 +94,7 @@ class RuntimeReleaseValidator:
                     if str(bridge.get("contract_version")) != descriptor.sa_gf_contract_version:
                         errors.append("bridge_contract_version_mismatch")
                     bridge_operations = set((bridge.get("operations") or {}).keys())
-                    unknown = sorted(bridge_operations - V1_OPERATION_IDS)
+                    unknown = sorted(bridge_operations - operation_ids_for_contract(descriptor.sa_gf_contract_version))
                     if unknown:
                         errors.append(f"unknown_bridge_operations:{','.join(unknown)}")
                 except Exception as exc:

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "defluens-core-hr",
+  "profile_version": 2,
+  "required_operations": [
+    "clause.copular_attribute",
+    "clause.copular_classification",
+    "clause.intransitive_event",
+    "clause.transitive_event",
+    "clause.locative",
+    "directive.action"
+  ],
+  "required_features": [
+    "polarity",
+    "qualifier.tense"
+  ],
+  "required_block_kinds": [
+    "utterance"
+  ],
+  "test_suite_ref": "suite:defluens-core-hr-2-candidate",
+  "notes": "Candidate lexical extension of Core 1. The six operation families are unchanged. Pending linguistic review and release."
+}
