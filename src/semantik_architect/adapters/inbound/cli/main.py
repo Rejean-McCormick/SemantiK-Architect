@@ -37,7 +37,7 @@ def main(argv:list[str]|None=None)->int:
     cr.add_argument('recipe', help='Recipe JSON path or - for stdin')
     cb=sub.add_parser('defluens-core-batch', help='Validate bounded core recipes through SemantiK in one process; candidate only')
     cb.add_argument('batch', help='JSON batch path or - for stdin')
-    sub.add_parser('defluens-practical-catalog', help='List the 20 official practical languages and their RuntimeSet profiles')
+    sub.add_parser('defluens-practical-catalog', help='List the official practical languages and their RuntimeSet profiles')
     practical=sub.add_parser('defluens-practical-request', help='Build a sourced practical WordBench probe')
     practical.add_argument('--language', choices=tuple(PRACTICAL_LANGUAGES), required=True)
     practical.add_argument('--locale', help='Target locale, defaults to the language code')

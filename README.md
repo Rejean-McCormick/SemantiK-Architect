@@ -72,9 +72,9 @@ There is still one application pipeline. Only the realization adapter is special
 
 ## Official Defluens practical language support
 
-The `defluens-practical-1` family supports 20 languages for the 15 practical communication intents. Use `semantik-architect defluens-practical-catalog` for the supported locales, GF concretes and exact per-language profile IDs, and `semantik-architect defluens-practical-request --help` for the language and intent selectors.
+The `defluens-practical-1` family supports 51 languages for the 15 practical communication intents. Use `semantik-architect defluens-practical-catalog` for the supported locales, GF concretes and exact per-language profile IDs, and `semantik-architect defluens-practical-request --help` for the language and intent selectors.
 
-The 300 realizations passed the private GF → SemantiK → Spek replay. RuntimeSet activation is checked per installation with `semantik-runtime-orchestrator inspect-profile`. The December qualification recorded 20 successful plans. The production review and activation gates are pending. [Practical profile and evidence](docs/25_DEFLUENS_PRACTICAL_HANDOFF.md)
+The December qualification recorded 300 realizations and 20 successful plans. The current profile requires 600 reviewed WordBench cases. RuntimeSet activation is checked per installation with `semantik-runtime-orchestrator inspect-profile`. [Practical profile and evidence](docs/25_DEFLUENS_PRACTICAL_HANDOFF.md)
 
 ## MathKristal integration
 

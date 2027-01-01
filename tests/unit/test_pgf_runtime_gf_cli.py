@@ -4,6 +4,7 @@ import asyncio
 import re
 import subprocess
 from pathlib import Path
+import pytest
 
 import semantik_architect.adapters.realization.gf.pgf_runtime as runtime_module
 from semantik_architect.adapters.realization.gf.pgf_runtime import PgfRuntime
@@ -83,3 +84,15 @@ def test_gf_cli_sends_unicode_expression_after_utf8_terminal_switch(tmp_path, mo
         "KonstellationLabFre",
     ) == "La foi stimule l’enquête intellectuelle d’Anselme."
     assert any("l’enquête intellectuelle d’Anselme" in script for script in seen)
+
+
+@pytest.mark.parametrize("code", ("Chi", "Jpn", "Tha"))
+def test_practical_character_tokens_use_the_gf_character_unlexer(tmp_path, monkeypatch, code):
+    runtime = PgfRuntime(tmp_path / "grammar.pgf")
+    concrete = f"DefluensPractical{code}"
+    def run(commands, cwd):
+        assert commands == [f'l -unchars -lang={concrete} Realize | wf -file="linearized.txt"']
+        (cwd / "linearized.txt").write_text("文", encoding="utf8")
+        return 0, ""
+    monkeypatch.setattr(runtime, "_run_gf_cli", run)
+    assert runtime._linearize_cli("Realize", concrete) == "文"

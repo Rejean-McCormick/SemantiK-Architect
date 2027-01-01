@@ -23,6 +23,9 @@ logger = logging.getLogger(__name__)
 
 _GF_EXECUTABLE_ENV = "SEMANTIK_GF_EXECUTABLE"
 _LANGUAGES_RE = re.compile(r"Languages:\s*([^\r\n]+)", re.IGNORECASE)
+# These practical concretes produce character tokens. Their WordBench scripts
+# join them without spaces using GF's character unlexer.
+_CHARACTER_CONCRETES = frozenset({"DefluensPracticalChi", "DefluensPracticalJpn", "DefluensPracticalTha"})
 
 
 class PgfRuntimeUnavailableError(RuntimeError):
@@ -263,7 +266,8 @@ class PgfRuntime:
         with tempfile.TemporaryDirectory(prefix="semantik-gf-") as tmp:
             tmp_dir = Path(tmp)
             output_name = "linearized.txt"
-            command = f'l -unlextext -lang={concrete} {expr} | wf -file="{output_name}"'
+            unlexer = "-unchars" if concrete in _CHARACTER_CONCRETES else "-unlextext"
+            command = f'l {unlexer} -lang={concrete} {expr} | wf -file="{output_name}"'
             rc, transcript = self._run_gf_cli([command], cwd=tmp_dir)
             output_path = tmp_dir / output_name
             if rc != 0 or not output_path.is_file():
@@ -297,7 +301,8 @@ class PgfRuntime:
                     expr = pgf.readExpr(expr) if pgf is not None else expr
                 except Exception as exc:
                     raise ValueError(f"Invalid GF expression: {exc}") from exc
-            return str(self._grammar.languages[concrete].linearize(expr))
+            text = str(self._grammar.languages[concrete].linearize(expr))
+            return "".join(text.split()) if concrete in _CHARACTER_CONCRETES else text
 
         if self._backend == "gf_cli":
             return self._linearize_cli(str(expr), concrete)

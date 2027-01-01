@@ -39,6 +39,38 @@ PRACTICAL_LANGUAGES = {
     "ca": ("Cat", "Català"),
     "ia": ("Ina", "Interlingua"),
     "ro": ("Ron", "Română"),
+    "la": ("Lat", "Latina"),
+    "sco": ("Sco", "Scots"),
+    "pl": ("Pol", "Polski"),
+    "is": ("Ice", "Íslenska"),
+    "lv": ("Lav", "Latviešu"),
+    "bg": ("Bul", "Български"),
+    "ar": ("Ara", "العربية"),
+    "eu": ("Eus", "Euskara"),
+    "hi": ("Hin", "हिन्दी"),
+    "mt": ("Mlt", "Malti"),
+    "ne": ("Nep", "नेपाली"),
+    "pa-arab": ("Pnb", "پنجابی"),
+    "ur": ("Urd", "اردو"),
+    "zh-hans": ("Chi", "简体中文"),
+    "ja": ("Jpn", "日本語"),
+    "ko": ("Kor", "한국어"),
+    "ms": ("May", "Melayu"),
+    "fa": ("Pes", "فارسی"),
+    "th": ("Tha", "ไทย"),
+    "tr": ("Tur", "Türkçe"),
+
+    "moe": ("Moe", "Innu-aimun"),
+    "atj": ("Atj", "Atikamekw"),
+    "crj": ("Crj", "Cri de l’Est du Sud"),
+    "abe": ("Abe", "Abénaki occidental"),
+    "alq": ("Alq", "Algonquin"),
+    "iku": ("Iku", "Inuktitut du Nunavik"),
+    "mic": ("Mic", "Mi’gmaq"),
+    "moh": ("Moh", "Kanien’kéha de Kanehsatà:ke"),
+    "nsk": ("Nsk", "Naskapi"),
+    "hur": ("Hur", "Wendat"),
+    "pqm": ("Pqm", "Wolastoqey"),
 }
 
 
@@ -95,8 +127,8 @@ def practical_catalog() -> dict:
 def make_request(*, language: str, locale: str, intent: str, source_refs: list[str]) -> dict:
     """Build a sourced probe without substituting a grammatical surface."""
     if language not in PRACTICAL_LANGUAGES:
-        raise ValueError(f"Language outside the official practical scope: {language}")
-    if not re.fullmatch(language + r"(?:-[A-Za-z0-9]{2,8})*", locale):
+        raise ValueError(f"Language outside the practical scope: {language}")
+    if not re.fullmatch(language + r"(?:-[A-Za-z0-9]{2,8})*", locale, flags=re.ASCII | re.IGNORECASE):
         raise ValueError("The practical locale must match the language code and its optional subtags")
     probe = PROBES[intent]
     if not source_refs or any(not isinstance(ref, str) or not ref.strip() for ref in source_refs):
