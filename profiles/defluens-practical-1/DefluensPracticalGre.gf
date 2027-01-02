@@ -26,6 +26,10 @@ concrete DefluensPracticalGre of DefluensPractical =
     numeral : Cardinal -> Numeral = \key -> case key of {
       One => n1_Numeral ; Two => n2_Numeral ; Three => n3_Numeral
     } ;
+    countedBook : Cardinal -> Countable -> NP = \c,n -> case c of {
+      One => mkNP a_Quant (mkCN (countNoun n)) ;
+      _ => mkNP (numeral c) (mkCN (countNoun n))
+    } ;
     temporalAnchor : Anchor -> NP = \key -> case key of {
       Meeting => mkNP the_Quant (mkCN (mkN "συνάντηση" feminine))
     } ;
@@ -54,7 +58,7 @@ concrete DefluensPracticalGre of DefluensPractical =
       (mkVP (mkVP v) (SyntaxGre.mkAdv (temporalRelation r.key) (temporalAnchor a.key)))))).s} ;
     RealizeModalEvent x v m p t = {s = (mkUtt (mkS t p (modalClause x.key (modalVerb m.key) v))).s} ;
     RealizeCountedAction x v n c p t = {s = (mkUtt (mkS t p (mkCl (subject x.key)
-      (actionVerb v.action) (mkNP (numeral c.key) (mkCN (countNoun n.key)))))).s} ;
+      (actionVerb v.action) (countedBook c.key n.key)))).s} ;
     RealizeCondition a av ap c cv cp ct = {s = conditionText (subject a.key) av ap
       ++ (mkUtt (mkS ct cp (mkCl (subject c.key) cv))).s} ;
     RealizeAttribution x v e a ep et p t = {s = (mkUtt (mkS t p (mkCl (subject x.key)

@@ -49,13 +49,64 @@ STANDALONE_LOCALES = HISTORICAL_PILOTS | frozenset(('abe', 'alq', 'iku', 'mic', 
 PROBE_ONLY = frozenset("la sco pl is lv bg ar eu hi mt ne pa-arab ur zh-hans ja ko ms fa th tr".split()) | STANDALONE_LOCALES
 
 
-def _bridge(base, *, probe_only=False):
+def _count_scopes(language):
+    if language in STANDALONE_LOCALES:
+        return ({"qualifier.quantity": 2, "polarity": "positive", "qualifier.tense": "present"},)
+    # Some concretes only realize affirmative forms at specific times.
+    affirmative_only = {"ko": ("past", "future"), "ms": ("past",), "zh-hans": ("past",)}
+    restricted = affirmative_only.get(language, ())
+    if not restricted:
+        return tuple({"qualifier.quantity": number} for number in (1, 2, 3))
+    return tuple({"qualifier.quantity": number, "qualifier.tense": tense,
+                  **({"polarity": "positive"} if tense in restricted else {})}
+                 for number in (1, 2, 3) for tense in ("present", "past", "future"))
+
+
+def _extend_native_bridge(bridge, variants):
+    """Expose only the attested or provisional cells of the private GF extension."""
+    operations = bridge["operations"]
+    counts = bridge["feature_values"]["qualifier.quantity"]
+    actions = operations["clause.transitive_event"]["variants"]
+    counted = actions[0]
+    for key, number, symbol in (("quantity-one", 1, "One_Count"), ("quantity-three", 3, "Three_Count")):
+        if key in variants:
+            counts[str(number)] = symbol
+            actions.append({**counted, "when": {**counted["when"], "qualifier.quantity": number}})
+    for key, feature, value in (("quantity-negative", "polarity", "negative"),
+                                ("quantity-past", "qualifier.tense", "past"),
+                                ("quantity-future", "qualifier.tense", "future")):
+        if key in variants:
+            actions.append({**counted, "when": {**counted["when"], feature: value}})
+
+    for key, operation, selectors in (
+        ("attribute-negative", "clause.copular_attribute", {"slot.attribute": "Tired_Quality", "qualifier.tense": "present"}),
+        ("location-negative", "clause.locative", {"qualifier.tense": "present"}),
+        ("past-event-negative", "clause.intransitive_event", {"qualifier.aspect": "completed"}),
+        ("possibility-negative", "clause.intransitive_event", {"qualifier.modal": "possible"}),
+    ):
+        if key not in variants:
+            continue
+        choices = operations[operation]["variants"]
+        positive = next(item for item in choices if item["when"].get("polarity") == "positive"
+                        and all(item["when"].get(k) == v for k, v in selectors.items()))
+        choices.append({**positive, "when": {**positive["when"], "polarity": "negative"}})
+    bridge["candidate_variants"] = variants
+
+
+def _bridge(base, *, language, native_variants=()):
+    probe_only = language in PROBE_ONLY
+    standalone = language in STANDALONE_LOCALES
+    limited = standalone or language in {"zh-hans", "ar", "eu", "hi", "mt", "ne", "pa-arab", "ur"}
+    positive = {"polarity": "positive"}
+    present = {"qualifier.tense": "present"}
+    current = {**positive, **present}
     base["contract_version"] = "1.1"
     feature_values = base["feature_values"]
     feature_values.update({
         "qualifier.time_relation": {"after": "After_Relation"},
         "qualifier.modal": {"possible": "Possible_Modal", "obligatory": "Obligatory_Modal"},
-        "qualifier.quantity": {"1": "One_Count", "2": "Two_Count", "3": "Three_Count"},
+        "qualifier.quantity": ({"2": "Two_Count"} if standalone else
+                               {"1": "One_Count", "2": "Two_Count", "3": "Three_Count"}),
         "qualifier.antecedent_polarity": feature_values["polarity"],
         "qualifier.embedded_polarity": feature_values["polarity"],
         "qualifier.embedded_tense": feature_values["qualifier.tense"],
@@ -66,33 +117,73 @@ def _bridge(base, *, probe_only=False):
     def variant(fun, arguments, *, when=None):
         slots = arguments.split()
         return {"requires": slots, "expression": " ".join((fun, *(f"{{{slot}}}" for slot in slots))),
-                "consumes_features": [*presentation, *(when or {})], **({"when": when} if when else {})}
+                "consumes_features": [*presentation, *(k for k in when or {} if not k.startswith("slot."))],
+                **({"when": when} if when else {})}
 
-    operations["clause.intransitive_event"]["variants"].extend((
-        variant("RealizeCompletedEvent", "agent predicate feature.polarity",
-                when={"qualifier.tense": "past", "qualifier.aspect": "completed"}),
-        variant("RealizeTemporalEvent", "agent predicate feature.qualifier.time_relation anchor "
-                "feature.polarity feature.qualifier.tense"),
-        variant("RealizeModalEvent", "agent predicate feature.qualifier.modal feature.polarity feature.qualifier.tense"),
-    ))
-    operations["clause.transitive_event"]["variants"].append(
+    intransitive = operations["clause.intransitive_event"]["variants"]
+    if standalone:
+        # The standalone lexicons supply separate partial paradigms. In
+        # particular, Ready has a negative form and Tired has a past form.
+        attribute = operations["clause.copular_attribute"]["variants"][0]
+        operations["clause.copular_attribute"]["variants"] = [
+            {**attribute, "when": {**present, "slot.attribute": "Ready_Quality"}},
+            *({**attribute, "when": {**positive, "slot.attribute": "Tired_Quality", "qualifier.tense": tense}}
+              for tense in ("present", "past")),
+        ]
+        event = intransitive[0]
+        intransitive[:] = [
+            {**event, "when": {**current, "slot.predicate": predicate, "slot.agent": "Mira_Subject"}}
+            for predicate in ("Arrive_Event", "Return_Event", "Rest_Event")
+        ]
+        intransitive.extend((
+            {**event, "when": {**current, "slot.predicate": "Function_Event", "slot.agent": "Device_Subject"}},
+            {**event, "when": {**positive, "qualifier.tense": "future", "slot.predicate": "Return_Event",
+                               "slot.agent": "Mira_Subject"}},
+        ))
+    completed = {"qualifier.tense": "past", "qualifier.aspect": "completed"}
+    if standalone:
+        completed.update(positive, **{"slot.predicate": "Arrive_Event", "slot.agent": "Mira_Subject"})
+    intransitive.append(variant("RealizeCompletedEvent", "agent predicate feature.polarity", when=completed))
+    intransitive.append(variant("RealizeTemporalEvent", "agent predicate feature.qualifier.time_relation anchor "
+                                "feature.polarity feature.qualifier.tense", when=current if limited else None))
+    modal_args = "agent predicate feature.qualifier.modal feature.polarity feature.qualifier.tense"
+    if probe_only:
+        possible = {**current, "slot.predicate": "Return_Event", "slot.agent": "Mira_Subject"} if standalone else present
+        obligatory = {**current, "slot.predicate": "Wait_Event", "slot.agent": "You_Subject"} if standalone else current
+        intransitive.extend((
+            variant("RealizeModalEvent", modal_args, when={**possible, "qualifier.modal": "possible"}),
+            variant("RealizeModalEvent", modal_args, when={**obligatory, "qualifier.modal": "obligatory"}),
+        ))
+    else:
+        intransitive.append(variant("RealizeModalEvent", modal_args))
+    # Unknown feature values otherwise fall back to a JSON literal. Select the
+    # actual variant by the integer in the request, before invoking GF.
+    operations["clause.transitive_event"]["variants"].extend(
         variant("RealizeCountedAction", "agent predicate patient feature.qualifier.quantity "
-                "feature.polarity feature.qualifier.tense"))
+                "feature.polarity feature.qualifier.tense", when=scope)
+        for scope in _count_scopes(language))
     operations.update({
         "clause.real_condition": {"variants": [
             variant("RealizeCondition", "antecedent_agent antecedent_predicate feature.qualifier.antecedent_polarity "
-                    "consequent_agent consequent_predicate feature.polarity feature.qualifier.tense")
+                    "consequent_agent consequent_predicate feature.polarity feature.qualifier.tense",
+                    when={**current, "qualifier.antecedent_polarity": "positive"} if limited else None)
         ]},
         "clause.attributed_proposition": {"variants": [
             variant("RealizeAttribution", "speaker report_predicate embedded_entity embedded_attribute "
                     "feature.qualifier.embedded_polarity feature.qualifier.embedded_tense "
-                    "feature.polarity feature.qualifier.tense")
+                    "feature.polarity feature.qualifier.tense",
+                    when={**current, "qualifier.embedded_polarity": "positive", "qualifier.embedded_tense": "present"}
+                    if limited else None)
         ]},
         "directive.conditional_action": {"variants": [
             variant("RealizeConditionalDirective", "predicate antecedent_agent antecedent_predicate "
-                    "feature.polarity feature.qualifier.antecedent_polarity")
+                    "feature.polarity feature.qualifier.antecedent_polarity",
+                    when={"qualifier.antecedent_polarity": "positive"} if standalone or language == "zh-hans" else None)
         ]},
     })
+    if standalone or language in {"zh-hans", "tr"}:
+        for item in operations["clause.locative"]["variants"]:
+            item["when"] = current if standalone else present
     if probe_only:
         del operations["clause.copular_classification"]
         # A counted action uses a CountN and explicit quantity, not a Core object.
@@ -100,6 +191,10 @@ def _bridge(base, *, probe_only=False):
             variant for variant in operations["clause.transitive_event"]["variants"]
             if "feature.qualifier.quantity" in variant["requires"]
         ]
+    if native_variants:
+        if not standalone:
+            raise ValueError("Native diagnostic extensions require a standalone grammar")
+        _extend_native_bridge(base, native_variants)
     return base
 
 
@@ -152,7 +247,9 @@ def _pilot_cases(catalog, review):
     return locales, cases
 
 
-def prepare(*, output, catalog, review, languages, pilots=False, allow_provisional=False):
+def prepare(*, output, catalog, review, languages, pilots=False, allow_provisional=False, extended=False):
+    if extended and (pilots or not allow_provisional or review["status"] != "needs_review"):
+        raise ValueError("Extended grammars require the provisional WordBench qualification")
     if pilots:
         language_rows, reviewed = _pilot_cases(catalog, review)
     else:
@@ -208,6 +305,9 @@ def prepare(*, output, catalog, review, languages, pilots=False, allow_provision
 
     base = ROOT / "profiles/defluens-core-1"
     practical = ROOT / "profiles/defluens-practical-1"
+    extensions = _read(practical / "native-extensions.json") if extended else {}
+    if extended and set(extensions) != STANDALONE_LOCALES:
+        raise ValueError("Incomplete native extension inventory")
     profile_root = output / "profiles"
     shutil.copytree(base, profile_root / base.name)
     destination = profile_root / practical.name
@@ -217,7 +317,10 @@ def prepare(*, output, catalog, review, languages, pilots=False, allow_provision
         shutil.copy2(practical / module, destination)
         runtime_id = f"defluens-practical-{language}-1"
         suite_id = f"suite:{runtime_id}-candidate"
-        bridge = _bridge(_read(base / "bridge.fr.json"), probe_only=language in PROBE_ONLY)
+        variants = extensions.get(language, ())
+        if variants:
+            shutil.copy2(practical / f"{Path(module).stem}Extended.gf", destination)
+        bridge = _bridge(_read(base / "bridge.fr.json"), language=language, native_variants=variants)
         _write(destination / f"bridge.{language}.json", bridge)
         _write(destination / f"lexicon.{language}.json", _lexicon(_read(base / "lexicon.fr.json"), language, runtime_id))
         profile = _read(base / "profile.fr.json")
@@ -247,9 +350,10 @@ def main():
     parser.add_argument("--languages", nargs="+", choices=tuple(PRACTICAL_LANGUAGES), required=True)
     parser.add_argument("--pilots", action="store_true", help="Use a separate provisional standalone pilot review")
     parser.add_argument("--allow-provisional", action="store_true", help="Replay blocked linguistic cases for private diagnostics only")
+    parser.add_argument("--extended", action="store_true", help="Include the provisional native GF extensions")
     args = parser.parse_args()
     prepare(output=args.output, catalog=_read(args.catalog), review=_read(args.review), languages=args.languages, pilots=args.pilots,
-            allow_provisional=args.allow_provisional)
+            allow_provisional=args.allow_provisional, extended=args.extended)
 
 
 if __name__ == "__main__":

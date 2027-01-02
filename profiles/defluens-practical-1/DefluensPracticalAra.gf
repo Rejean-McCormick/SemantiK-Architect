@@ -36,14 +36,18 @@ concrete DefluensPracticalAra of DefluensPractical =
     RealizeEvent x v p t = {s = case <t,p> of { <PrLater,PrAffirm> => (mkUtt (mkS futureTense (mkCl (prSubject x) (prEvent v)))).s ! Masc ; _ => (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prEvent v)))).s ! Masc }} ;
     RealizeAction x v o p t = {s = nonExist} ;
     RealizeLocation x a p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prPlace a)))).s ! Masc} ;
-    RealizeDirective v p = {s = case p of { PrAffirm => (mkUtt (mkImp (prDirective v))).s ! Masc ; PrDeny => (mkUtt negativePol (mkImp (prDirective v))).s ! Masc }} ;
+    RealizeDirective v p = {s = imperative (prDirective v) p} ;
     RealizeCompletedEvent x v p = {s = (mkUtt (mkS pastTense (prPol p) (mkCl (prSubject x) (prEvent v)))).s ! Masc} ;
     RealizeTemporalEvent x v r a p t = {s = (mkUtt (mkCl (prSubject x) (mkVP (mkVP (prEvent v)) (SyntaxAra.mkAdv (prRelation r) ((prAnchor a)))))).s ! Masc} ;
-    RealizeModalEvent x v m p t = {s = case m of { PrPossible => (mkUtt (mkCl (prSubject x) (mkVP can_VV (mkVP (prEvent v))))).s ! Masc ; PrRequired => (mkUtt (mkCl (mkNP youSg_Pron) (mkVP (mkVV (lin V (forcePerson (Per3 Masc Sg) (v1 "وجب" va vi)))) (mkVP (prEvent v))))).s ! Masc }} ;
-    RealizeCountedAction x v n c p t = {s = case c of { PrTwo => (mkUtt (mkCl (prSubject x) (prAction v) (mkNP (lin Det (ResAra.mkDetDecl False "" Dl Indef)) (mkCN (prBook n))))).s ! Masc ; _ => (mkUtt (mkCl (prSubject x) (prAction v) (mkNP (prNumber c) (mkCN (prBook n))))).s ! Masc }} ;
+    RealizeModalEvent x v m p t = {s = case <m,t> of {
+      <PrPossible,PrNow> => (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (mkVP can_VV (mkVP (prEvent v)))))).s ! Masc ;
+      <PrRequired,PrNow> => case p of {PrAffirm => (mkUtt (mkCl (mkNP youSg_Pron) (mkVP (mkVV (lin V (forcePerson (Per3 Masc Sg) (v1 "وجب" va vi)))) (mkVP (prEvent v))))).s ! Masc ; PrDeny => nonExist} ;
+      _ => nonExist
+    }} ;
+    RealizeCountedAction x v n c p t = {s = case c of { PrTwo => (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prAction v) (mkNP (lin Det (ResAra.mkDetDecl False "" Dl Indef)) (mkCN (prBook n)))) )).s ! Masc ; _ => (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prAction v) (mkNP (prNumber c) (mkCN (prBook n)))) )).s ! Masc }} ;
     RealizeCondition a av ap c cv cp ct = {s = (lin Utt {s = table {Masc => (SyntaxAra.mkAdv if_Subj (mkS pastTense (mkCl (prSubject a) (prEvent av)))).s ++ BIND ++ "،" ++ (mkUtt (mkCl (prSubject c) (prEvent cv))).s ! Masc ; Fem => []}}).s ! Masc} ;
     RealizeAttribution x v e a ep et p t = {s = (lin Utt {s = table {Masc => (mkUtt (mkCl (prSubject x) (prReport v))).s ! Masc ++ "إِنَّ" ++ (mkS (mkCl (prSubject e) (prQuality a))).s ! (mkVS (prReport v)).o ; Fem => []}}).s ! Masc} ;
-    RealizeConditionalDirective v x ev p cp = {s = (lin Utt {s = table {Masc => (SyntaxAra.mkAdv if_Subj (mkS pastTense (mkCl (prSubject x) (prEvent ev)))).s ++ BIND ++ "،" ++ (mkUtt (mkImp (prDirective v))).s ! Masc ; Fem => []}}).s ! Masc} ;
+    RealizeConditionalDirective v x ev p cp = {s = (lin Utt {s = table {Masc => (SyntaxAra.mkAdv if_Subj (mkS pastTense (prPol cp) (mkCl (prSubject x) (prEvent ev)))).s ++ BIND ++ "،" ++ imperative (prDirective v) p ; Fem => []}}).s ! Masc} ;
     Mira_Subject = MiraId ;
     Lea_Subject = variants {} ;
     Noa_Subject = variants {} ;
@@ -94,6 +98,7 @@ concrete DefluensPracticalAra of DefluensPractical =
     Document_Object = nonExist ;
     Flower_Object = nonExist ;
   oper
+    imperative : V -> OpPol -> Str = \v,p -> (mkUtt (prPol p) (mkImp v)).s ! Masc ;
     prSubject : SubjectId -> SyntaxAra.NP = \k -> case k of {
       MiraId => (mkNP (lin PN {s = table {Nom|Acc|Gen|Bare|Dat => "ميرا"} ; g = fem ; h = hum})) ;
       DeviceId => (mkNP the_Quant (mkCN (mkN "جِهَاز" "أَجهِزَة" masc nohum))) ;

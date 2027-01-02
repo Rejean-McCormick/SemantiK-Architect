@@ -39,7 +39,12 @@ concrete DefluensPracticalPes of DefluensPractical =
     RealizeDirective v p = {s = case p of { Affirm => (mkUtt (mkImp (prDirective v))).s ; Deny => (mkUtt negativePol (mkImp (prDirective v))).s }} ;
     RealizeCompletedEvent x v p = {s = (mkUtt (mkS pastTense (prPol p) (mkCl (prSubject x) (prEvent v)))).s} ;
     RealizeTemporalEvent x v r a p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (mkVP (mkVP (prEvent v)) (SyntaxPes.mkAdv (prRelation r) ((prAnchor a))))) )).s} ;
-    RealizeModalEvent x v m p t = {s = case <p,t> of { <Affirm,Now> => case m of { Possible => (lin Utt {s = (mkUtt (mkCl (prSubject x) (mkV "توانستن" "توان"))).s ++ (prEvent v).s ! VAor Pos (prSubject x).a}).s ; Required => (mkUtt (mkCl (prSubject x) (mkVP must_VV (mkVP (prEvent v))))).s } ; _ => nonExist }} ;
+    RealizeModalEvent x v m p t = {s = case <m,p,t> of {
+      <Possible,_,Now> => (lin Utt {s =
+        (mkUtt (mkS (prPol p) (mkCl (prSubject x) (mkV "توانستن" "توان")))).s ++ (prEvent v).s ! VAor Pos (prSubject x).a}).s ;
+      <Required,Affirm,Now> => (mkUtt (mkCl (prSubject x) (mkVP must_VV (mkVP (prEvent v))))).s ;
+      _ => nonExist
+    }} ;
     RealizeCountedAction x v n c p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prAction v) (mkNP (prNumber c) (mkCN (prBook n)))) )).s} ;
     RealizeCondition a av ap c cv cp ct = {s = (mkUtt (mkS (lin Adv {s = if_Subj.s ++ (mkS presentTense (prPol ap) (mkCl (prSubject a) (prEvent av))).s ! subjunctive ++ BIND ++ "،"}) (mkS (prTense ct) (prPol cp) (mkCl (prSubject c) (prEvent cv))))).s} ;
     RealizeAttribution x v e a ep et p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prReport v) (mkS (prTense et) (prPol ep) (mkCl (prSubject e) (prQuality a)))))).s} ;

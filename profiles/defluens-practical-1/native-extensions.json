@@ -1,0 +1,98 @@
+{
+  "moe": [
+    "attribute-negative",
+    "location-negative",
+    "past-event-negative",
+    "possibility-negative",
+    "quantity-future",
+    "quantity-negative",
+    "quantity-one",
+    "quantity-past",
+    "quantity-three"
+  ],
+  "atj": [
+    "attribute-negative",
+    "location-negative",
+    "past-event-negative",
+    "possibility-negative",
+    "quantity-future",
+    "quantity-negative",
+    "quantity-one",
+    "quantity-past",
+    "quantity-three"
+  ],
+  "crj": [
+    "attribute-negative",
+    "location-negative",
+    "past-event-negative",
+    "possibility-negative",
+    "quantity-future",
+    "quantity-negative",
+    "quantity-one",
+    "quantity-past",
+    "quantity-three"
+  ],
+  "abe": [
+    "location-negative",
+    "possibility-negative",
+    "quantity-negative",
+    "quantity-one",
+    "quantity-three"
+  ],
+  "alq": [
+    "attribute-negative",
+    "location-negative",
+    "past-event-negative",
+    "possibility-negative",
+    "quantity-future",
+    "quantity-one",
+    "quantity-past",
+    "quantity-three"
+  ],
+  "iku": [
+    "attribute-negative",
+    "location-negative",
+    "past-event-negative",
+    "possibility-negative",
+    "quantity-future",
+    "quantity-negative",
+    "quantity-one",
+    "quantity-past",
+    "quantity-three"
+  ],
+  "mic": [
+    "attribute-negative",
+    "location-negative",
+    "possibility-negative",
+    "quantity-negative",
+    "quantity-three"
+  ],
+  "moh": [
+    "quantity-one",
+    "quantity-three"
+  ],
+  "nsk": [
+    "attribute-negative",
+    "location-negative",
+    "past-event-negative",
+    "possibility-negative",
+    "quantity-future",
+    "quantity-negative",
+    "quantity-one",
+    "quantity-past",
+    "quantity-three"
+  ],
+  "hur": [
+    "quantity-one",
+    "quantity-three"
+  ],
+  "pqm": [
+    "attribute-negative",
+    "location-negative",
+    "possibility-negative",
+    "quantity-future",
+    "quantity-negative",
+    "quantity-one",
+    "quantity-three"
+  ]
+}

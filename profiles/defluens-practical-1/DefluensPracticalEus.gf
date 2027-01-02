@@ -36,14 +36,21 @@ concrete DefluensPracticalEus of DefluensPractical =
     RealizeEvent x v p t = {s = case <t,p> of { <PrLater,PrAffirm> => (mkUtt (mkS futureTense (mkCl (prSubject x) (prEvent v)))).s ; _ => (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prEvent v)))).s }} ;
     RealizeAction x v o p t = {s = nonExist} ;
     RealizeLocation x a p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prPlace a)))).s} ;
-    RealizeDirective v p = {s = case p of { PrAffirm => (mkUtt (mkImp (prDirective v))).s ; PrDeny => (mkUtt negativePol (mkImp (prDirective v))).s }} ;
+    RealizeDirective v p = {s = imperative (prDirective v) p} ;
     RealizeCompletedEvent x v p = {s = (mkUtt (mkS pastTense anteriorAnt (prPol p) (mkCl (prSubject x) (prEvent v)))).s} ;
     RealizeTemporalEvent x v r a p t = {s = (mkUtt (mkCl (prSubject x) (mkVP (mkVP (prEvent v)) (SyntaxEus.mkAdv (prRelation r) ((prAnchor a)))))).s} ;
-    RealizeModalEvent x v m p t = {s = case m of { PrPossible => (lin Utt {s = (mkUtt (prSubject x)).s ++ prPotential v ++ "daiteke"}).s ; PrRequired => (mkUtt (mkCl (mkNP youSg_Pron) (mkVP must_VV (mkVP (prEvent v))))).s }} ;
-    RealizeCountedAction x v n c p t = {s = (mkUtt (mkCl (prSubject x) (prAction v) (mkNP (lin Det (indefDet (prNumber c).s Pl)) (mkCN (prBook n))))).s} ;
+    RealizeModalEvent x v m p t = {s = case <m,t> of {
+      <PrPossible,PrNow> => case p of {
+        PrAffirm => (lin Utt {s = (mkUtt (prSubject x)).s ++ prPotential v ++ "daiteke"}).s ;
+        PrDeny => (mkUtt (prSubject x)).s ++ "ezin" ++ "da" ++ (mkUtt (mkImp (prEvent v))).s
+      } ;
+      <PrRequired,PrNow> => case p of {PrAffirm => (mkUtt (mkCl (mkNP youSg_Pron) (mkVP must_VV (mkVP (prEvent v))))).s ; PrDeny => nonExist} ;
+      _ => nonExist
+    }} ;
+    RealizeCountedAction x v n c p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prAction v) (countedBook c n)))).s} ;
     RealizeCondition a av ap c cv cp ct = {s = (mkUtt (mkS (lin Adv {s = (SyntaxEus.mkAdv if_Subj (mkS (mkCl (prSubject a) (prEvent av)))).s ++ BIND ++ ","}) (mkS (mkCl (prSubject c) (prEvent cv))))).s} ;
     RealizeAttribution x v e a ep et p t = {s = (mkUtt (mkCl (prSubject x) (prReport v) (mkS (mkCl (prSubject e) (prQuality a))))).s} ;
-    RealizeConditionalDirective v x ev p cp = {s = (lin Utt {s = (SyntaxEus.mkAdv if_Subj (mkS (mkCl (prSubject x) (prEvent ev)))).s ++ BIND ++ "," ++ (mkUtt (mkImp (prDirective v))).s}).s} ;
+    RealizeConditionalDirective v x ev p cp = {s = (lin Utt {s = (SyntaxEus.mkAdv if_Subj (mkS (prPol cp) (mkCl (prSubject x) (prEvent ev)))).s ++ BIND ++ "," ++ imperative (prDirective v) p}).s} ;
     Mira_Subject = MiraId ;
     Lea_Subject = variants {} ;
     Noa_Subject = variants {} ;
@@ -94,6 +101,7 @@ concrete DefluensPracticalEus of DefluensPractical =
     Document_Object = nonExist ;
     Flower_Object = nonExist ;
   oper
+    imperative : V -> OpPol -> Str = \v,p -> (mkUtt (prPol p) (mkImp v)).s ;
     prSubject : SubjectId -> SyntaxEus.NP = \k -> case k of {
       MiraId => lin NP {s = table {Erg => "Mirak" ; _ => "Mira"} ; agr = Hau ; anim = Anim ; stem = "Mira" ; isDef = True} ;
       DeviceId => (mkNP the_Quant (mkCN (mkN "gailu"))) ;
@@ -118,6 +126,10 @@ concrete DefluensPracticalEus of DefluensPractical =
       PrNow => presentTense ;
       PrBefore => pastTense ;
       PrLater => futureTense
+    } ;
+    countedBook : CountId -> N -> SyntaxEus.NP = \c,n -> case c of {
+      PrOne => mkNP (prNumber c) (mkCN n) ;
+      _ => mkNP (lin Det (indefDet (prNumber c).s Pl)) (mkCN n)
     } ;
     prNumber : CountId -> Numeral = \k -> case k of {
       PrOne => n1_Numeral ;

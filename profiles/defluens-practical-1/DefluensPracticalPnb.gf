@@ -36,14 +36,18 @@ concrete DefluensPracticalPnb of DefluensPractical =
     RealizeEvent x v p t = {s = case <t,p> of { <PrLater,PrAffirm> => (mkUtt (mkS futureTense (mkCl (prSubject x) (prEvent v)))).s ; _ => (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prEvent v)))).s }} ;
     RealizeAction x v o p t = {s = nonExist} ;
     RealizeLocation x a p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prPlace a)))).s} ;
-    RealizeDirective v p = {s = case p of { PrAffirm => (lin Utt {s = (prDirective v).s ! Root}).s ; PrDeny => (lin Utt {s = "نہ" ++ (prDirective v).s ! Root}).s }} ;
+    RealizeDirective v p = {s = imperative (prDirective v) p} ;
     RealizeCompletedEvent x v p = {s = (mkUtt (mkS pastTense (prPol p) (mkCl (prSubject x) (prEvent v)))).s} ;
     RealizeTemporalEvent x v r a p t = {s = (mkUtt (mkCl (prSubject x) (mkVP (mkVP (prEvent v)) (SyntaxPnb.mkAdv (prRelation r) ((prAnchor a)))))).s} ;
-    RealizeModalEvent x v m p t = {s = case m of { PrPossible => (lin Utt {s = (mkUtt (prSubject x)).s ++ (prEvent v).s ! Root ++ (mkV "سکنا").s ! VF Imperf Pers3_Near Sg Fem ++ copula CPresent Sg Pers3_Near Fem}).s ; PrRequired => (lin Utt {s = "تینوں" ++ (prEvent v).s ! Inf ++ "چاہیدا اے"}).s }} ;
-    RealizeCountedAction x v n c p t = {s = (mkUtt (mkCl (prSubject x) (prAction v) (mkNP (prNumber c) (mkCN (prBook n))))).s} ;
+    RealizeModalEvent x v m p t = {s = case <m,t> of {
+      <PrPossible,PrNow> => (lin Utt {s = (mkUtt (prSubject x)).s ++ (prEvent v).s ! Root ++ (case p of {PrAffirm => [] ; PrDeny => "نہیں"}) ++ (mkV "سکنا").s ! VF Imperf Pers3_Near Sg Fem ++ copula CPresent Sg Pers3_Near Fem}).s ;
+      <PrRequired,PrNow> => case p of {PrAffirm => (lin Utt {s = "تینوں" ++ (prEvent v).s ! Inf ++ "چاہیدا اے"}).s ; PrDeny => nonExist} ;
+      _ => nonExist
+    }} ;
+    RealizeCountedAction x v n c p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prAction v) (mkNP (prNumber c) (mkCN (prBook n)))))).s} ;
     RealizeCondition a av ap c cv cp ct = {s = (lin Utt {s = (SyntaxPnb.mkAdv if_Subj (mkS (mkCl (prSubject a) (prEvent av)))).s ! Masc ++ BIND ++ "،" ++ "تاں" ++ (mkUtt (mkCl (prSubject c) (prEvent cv))).s}).s} ;
     RealizeAttribution x v e a ep et p t = {s = (lin Utt {s = (mkUtt (mkCl (prSubject x) (prReport v))).s ++ "کہ" ++ (mkUtt (mkCl (prSubject e) (prQuality a))).s}).s} ;
-    RealizeConditionalDirective v x ev p cp = {s = (lin Utt {s = (SyntaxPnb.mkAdv if_Subj (mkS (mkCl (prSubject x) (prEvent ev)))).s ! Masc ++ BIND ++ "،" ++ "تاں" ++ (prDirective v).s ! Root}).s} ;
+    RealizeConditionalDirective v x ev p cp = {s = (lin Utt {s = (SyntaxPnb.mkAdv if_Subj (mkS (prPol cp) (mkCl (prSubject x) (prEvent ev)))).s ! Masc ++ BIND ++ "،" ++ "تاں" ++ imperative (prDirective v) p}).s} ;
     Mira_Subject = MiraId ;
     Lea_Subject = variants {} ;
     Noa_Subject = variants {} ;
@@ -94,6 +98,7 @@ concrete DefluensPracticalPnb of DefluensPractical =
     Document_Object = nonExist ;
     Flower_Object = nonExist ;
   oper
+    imperative : V -> OpPol -> Str = \v,p -> case p of { PrAffirm => (lin Utt {s = v.s ! Root}).s ; PrDeny => (lin Utt {s = "نہ" ++ v.s ! Root}).s } ;
     prSubject : SubjectId -> SyntaxPnb.NP = \k -> case k of {
       MiraId => (mkNP (mkPN "میرا" feminine)) ;
       DeviceId => (mkNP the_Quant (mkCN (lin N (mkN01 "آلہ")))) ;

@@ -20,7 +20,7 @@ concrete DefluensPracticalChi of DefluensPractical =
     EventV = {base, inCondition : SyntaxChi.V} ;
     ActionV2 = V2 ;
     ObjectNP = Str ;
-    Place = Adv ;
+    Place = SyntaxChi.NP ;
     CommandV = {positive,negative : V} ;
     Polarity = SyntaxChi.Pol ;
     TimeRef = SyntaxChi.Tense ;
@@ -35,15 +35,34 @@ concrete DefluensPracticalChi of DefluensPractical =
     RealizeClass x k p t = {s = nonExist} ;
     RealizeEvent x v p t = {s = case <t.t,p.p> of { <ResChi.AFut,Pos> => (mkUtt (mkS futureTense (mkCl x v.base))).s ; _ => (mkUtt (mkS t (mkCl x v.base))).s }} ;
     RealizeAction x v o p t = {s = nonExist} ;
-    RealizeLocation x a p t = {s = case p.p of { Pos => (mkUtt (mkS t (mkCl x (prPlace a)))).s ; _ => nonExist }} ;
-    RealizeDirective v p = {s = case p.p of { Pos => (mkUtt (mkImp v.positive)).s ; Neg => (mkUtt negativePol (lin Imp {s = table {Neg => "别" ++ (mkImp v.negative).s ! Pos ; Pos => (mkImp v.positive).s ! Pos}})).s }} ;
-    RealizeCompletedEvent x v p = {s = case p.p of { Pos => (mkUtt (mkS pastTense (mkCl x v.base))).s ; _ => nonExist }} ;
+    RealizeLocation x a p t = {s = case t.t of {
+      APlain => (mkUtt (mkS t p (mkCl x (mkV2 "在") a))).s ;
+      _ => nonExist
+    }} ;
+    RealizeDirective v p = {s = directive v p} ;
+    RealizeCompletedEvent x v p = {s = case p.p of {
+      Pos => (mkUtt (mkS pastTense (mkCl x v.base))).s ;
+      Neg => (mkUtt (mkS negativePol (mkCl x (lin V (v.base ** {neg = "没"}))))).s
+    }} ;
     RealizeTemporalEvent x v r a p t = {s = case <p.p,t.t> of { <Pos,APlain> => (mkUtt (mkCl x (mkVP (mkVP v.base) (SyntaxChi.mkAdv (prRelation r) ((prAnchor a)))))).s ; _ => nonExist }} ;
-    RealizeModalEvent x v m p t = {s = case <p.p,t.t> of { <Pos,APlain> => case m of { Possible => (mkUtt (mkCl x (mkVP can_VV (mkVP v.base)))).s ; Required => (mkUtt (mkCl x (mkVP must_VV (mkVP v.base)))).s } ; _ => nonExist }} ;
-    RealizeCountedAction x v n c p t = {s = case <p.p,t.t> of { <Pos,APlain> => (mkUtt (mkCl x (prAction v) (SyntaxChi.mkNP (prNumber c) (mkCN (prBook n))))).s ; _ => nonExist }} ;
+    RealizeModalEvent x v m p t = {s = case <m,p.p,t.t> of {
+      <Possible,_,APlain> => (mkUtt (mkS t p (mkCl x (mkVP can_VV (mkVP v.base))))).s ;
+      <Required,Pos,APlain> => (mkUtt (mkCl x (mkVP must_VV (mkVP v.base)))).s ;
+      _ => nonExist
+    }} ;
+    RealizeCountedAction x v n c p t = {s =
+      let cl : SyntaxChi.Cl = mkCl x (prAction v) (SyntaxChi.mkNP (prNumber c) (mkCN (prBook n))) in
+      case <p.p,t.t> of {
+        <Neg,APerf> => nonExist ;
+        _ => (mkUtt (mkS t p cl)).s
+      }
+    } ;
     RealizeCondition a av ap c cv cp ct = {s = case <ap.p,cp.p,ct.t> of { <Pos,Pos,APlain> => (SyntaxChi.mkAdv if_Subj (mkS pastTense (mkCl a av.inCondition))).s ++ "，" ++ (mkUtt (mkCl c cv.inCondition)).s ; _ => nonExist }} ;
     RealizeAttribution x v e a ep et p t = {s = case <p.p,t.t,ep.p,et.t> of { <Pos,APlain,Pos,APlain> => (mkUtt (mkCl x (prReport v) (mkS pastTense (mkCl e a)))).s ; _ => nonExist }} ;
-    RealizeConditionalDirective v x ev p cp = {s = case <p.p,cp.p> of { <Pos,Pos> => (SyntaxChi.mkAdv if_Subj (mkS pastTense (mkCl x ev.inCondition))).s ++ "，" ++ (mkUtt (mkImp v.positive)).s ; _ => nonExist }} ;
+    RealizeConditionalDirective v x ev p cp = {s = case cp.p of {
+      Pos => (SyntaxChi.mkAdv if_Subj (mkS pastTense (mkCl x ev.inCondition))).s ++ "，" ++ directive v p ;
+      _ => nonExist
+    }} ;
     Mira_Subject = SyntaxChi.mkNP (mkPN "米拉") ;
     Lea_Subject = variants {} ;
     Noa_Subject = variants {} ;
@@ -53,7 +72,7 @@ concrete DefluensPracticalChi of DefluensPractical =
     Calm_Quality = variants {} ;
     Absent_Quality = variants {} ;
     Available_Quality = variants {} ;
-    Tired_Quality = mkV "很累" [] [] [] [] ;
+    Tired_Quality = lin V ((mkVerb "很累" [] [] [] [] "不") ** {sn = "累"}) ;
     Work_Event = variants {} ;
     Walk_Event = variants {} ;
     Speak_Event = variants {} ;
@@ -68,7 +87,8 @@ concrete DefluensPracticalChi of DefluensPractical =
     Here_Place = variants {} ;
     There_Place = variants {} ;
     InParis_Place = variants {} ;
-    InHouse_Place = SyntaxChi.mkAdv (mkPrep [] "里" placeAdvType) (SyntaxChi.mkNP the_Quant (mkCN (mkN "房子" "间"))) ;
+    InHouse_Place = lin NP (ResChi.mkNP
+      (SyntaxChi.mkAdv (mkPrep [] "里" placeAdvType) (SyntaxChi.mkNP the_Quant (mkCN (mkN "房子" "间")))).s) ;
     Wait_Command = variants {} ;
     Walk_Command = variants {} ;
     Speak_Command = variants {} ;
@@ -94,12 +114,19 @@ concrete DefluensPracticalChi of DefluensPractical =
     Document_Object = nonExist ;
     Flower_Object = nonExist ;
   oper
+    directive : {positive,negative : V} -> SyntaxChi.Pol -> Str = \v,p -> case p.p of {
+      Pos => (mkUtt (mkImp v.positive)).s ;
+      Neg => (mkUtt negativePol (lin Imp {s = table {
+        Neg => "别" ++ (mkImp v.negative).s ! Pos ;
+        Pos => (mkImp v.positive).s ! Pos
+      }})).s
+    } ;
     prNumber : CountId -> Numeral = \k -> case k of {
       One => n1_Numeral ;
       Two => n2_Numeral ;
       Three => n3_Numeral
     } ;
-    prPlace : Adv -> Adv = \x -> x ;
+
     prReport : VS -> VS = \x -> x ;
     prAction : V2 -> V2 = \x -> x ;
     prBook : N -> N = \x -> x ;

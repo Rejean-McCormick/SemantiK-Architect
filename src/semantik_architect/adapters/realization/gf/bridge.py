@@ -108,11 +108,15 @@ class GfBridgeRealizer:
         available=set(values)
         lexical_slots=set(bindings)
         semantic_features=set(unit.feature_bindings)
+        # A concrete may support a feature for one lexical item only. Keep
+        # these selectors separate from the semantic features to be consumed.
+        selectors=dict(unit.feature_bindings)
+        selectors.update({f"slot.{slot}":binding.lexical_ref for slot,binding in bindings.items()})
         variant=None
         for candidate in op.variants:
             placeholders=set(_PLACEHOLDER_RE.findall(candidate.expression))
             feature_placeholders={p.split('.',1)[1] for p in placeholders if p.startswith('feature.')}
-            if any(unit.feature_bindings.get(k)!=v for k,v in candidate.when.items()):
+            if any(selectors.get(k)!=v for k,v in candidate.when.items()):
                 continue
             if not set(candidate.requires)<=available or not placeholders<=available:
                 continue

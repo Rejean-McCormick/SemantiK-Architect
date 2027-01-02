@@ -21,3 +21,7 @@ $env:SEMANTIK_GF_EXECUTABLE = (Resolve-Path 'gf-3.12-windows\gf.exe').Path
 La conformance compare le contenu des 15 énoncés aux phrases de lecture WordBench sans leur ponctuation terminale. Le rendu Spek traite la séparation des blocs. La revue linguistique et l’activation d’un RuntimeSet suivent le parcours de l’Orchestrateur.
 
 Pour produire la requête d’une seule intention à partir d’une référence explicite, lancer `python -m semantik_architect.adapters.inbound.cli.main defluens-practical-request --language fr --intent condition-real --source-ref wordbench:condition-real`. La sortie JSON peut être consommée par le parcours `preview-candidate` et par l’import Spek avec le résultat SemantiK correspondant.
+
+## Variantes des onze grammaires autonomes
+
+Ajouter `--extended` à la préparation avec `--allow-provisional` pour charger les modules GF privés. L’inventaire `native-extensions.json` indique les variantes proposées à la revue. Le pont contrôle le nombre, le temps, la polarité et les rôles lexicaux. Le nouvel inventaire garde les 15 témoins de chaque langue. Les combinaisons supplémentaires demandent une validation linguistique. Le contrôle `tools/check_defluens_practical_variants.py` exige une forme distincte du témoin ou un refus explicite `SA-GF-001` selon le périmètre du concret.

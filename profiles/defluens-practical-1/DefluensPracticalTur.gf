@@ -35,11 +35,19 @@ concrete DefluensPracticalTur of DefluensPractical =
     RealizeClass x k p t = {s = nonExist} ;
     RealizeEvent x v p t = {s = case <t,p> of { <Later,Affirm> => (mkUtt (mkS futureTense (mkCl (prSubject x) (prEvent v)))).s ; _ => (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prEvent v)))).s }} ;
     RealizeAction x v o p t = {s = nonExist} ;
-    RealizeLocation x a p t = {s = case <p,t> of { <Affirm,Now> => (mkUtt (prSubject x)).s ++ (prPlace a).s ! Loc ; _ => nonExist }} ;
+    RealizeLocation x a p t = {s = case t of {
+      Now => (mkUtt (prSubject x)).s ++ (prPlace a).s ! Loc ++ case p of {Affirm => [] ; Deny => "değil"} ;
+      _ => nonExist
+    }} ;
     RealizeDirective v p = {s = case p of { Affirm => (mkUtt (mkImp (prDirective v))).s ; Deny => (mkUtt negativePol (mkImp (prDirective v))).s }} ;
     RealizeCompletedEvent x v p = {s = (mkUtt (mkS pastTense (prPol p) (mkCl (prSubject x) (prEvent v)))).s} ;
     RealizeTemporalEvent x v r a p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (mkVP (mkVP (prEvent v)) (SyntaxTur.mkAdv (prRelation r) ((prAnchor a))))) )).s} ;
-    RealizeModalEvent x v m p t = {s = case <p,t> of { <Affirm,Now> => case m of { Possible => case v of {ReturnId => (mkUtt (mkCl (prSubject x) (mkV "dönebilmek"))).s ; _ => nonExist} ; Required => (lin Utt {s = (prSubject x).s ! Nom ++ (prEvent v).s ++ "zorundasın"}).s } ; _ => nonExist }} ;
+    RealizeModalEvent x v m p t = {s = case <m,v,p,t> of {
+      <Possible,ReturnId,Affirm,Now> => (mkUtt (mkCl (prSubject x) (mkV "dönebilmek"))).s ;
+      <Possible,ReturnId,Deny,Now> => (mkUtt (mkS negativePol (mkCl (prSubject x) (mkV "dönemek")))).s ;
+      <Required,WaitId,Affirm,Now> => (lin Utt {s = (prSubject x).s ! Nom ++ (prEvent v).s ++ "zorundasın"}).s ;
+      _ => nonExist
+    }} ;
     RealizeCountedAction x v n c p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prAction v) (SyntaxTur.mkNP (prNumber c) (mkCN (prBook n)))) )).s} ;
     RealizeCondition a av ap c cv cp ct = {s = (mkUtt (mkS (lin Adv {s = "Eğer" ++ (mkS presentTense (prPol ap) (mkCl (prSubject a) (prEvent av))).s ++ BIND ++ "se" ++ BIND ++ ","}) (mkS (prTense ct) (prPol cp) (mkCl (prSubject c) (prEvent cv))))).s} ;
     RealizeAttribution x v e a ep et p t = {s = case <et,ep> of { <Now,Affirm> => (lin Utt {s = (mkUtt (prSubject x)).s ++ (prSubject e).s ! Gen ++ (prQuality a).s ! Sg ! Nom ++ "olduğunu" ++ (mkVP (prReport v)).s ! Perf ! VFin (prTense t).t Simul (prPol p).p (prSubject x).a}).s ; _ => nonExist }} ;

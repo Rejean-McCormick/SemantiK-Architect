@@ -39,8 +39,16 @@ concrete DefluensPracticalJpn of DefluensPractical =
     RealizeDirective v p = {s = case p of { Affirm => (mkImp (prDirective v)).s ! Resp ! ResJpn.Pos ++ "ください" ; Deny => (mkImp (prDirective v)).s ! Resp ! ResJpn.Neg ++ "ください" }} ;
     RealizeCompletedEvent x v p = {s = (mkUtt (mkS pastTense (prPol p) (mkCl (prSubject x) (prEvent v)))).s ! Wa ! Plain} ;
     RealizeTemporalEvent x v r a p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (mkVP (mkVP (prEvent v)) (SyntaxJpn.mkAdv (prRelation r) ((prAnchor a))))) )).s ! Wa ! Plain} ;
-    RealizeModalEvent x v m p t = {s = case <p,t> of { <Affirm,Now> => case m of { Possible => (mkUtt (mkCl (prSubject x) (mkVP can_VV (mkVP (prEvent v))))).s ! Wa ! Plain ; Required => (mkUtt (mkCl (mkVP must_VV (mkVP (prEvent v))))).s ! Wa ! Plain } ; _ => nonExist }} ;
-    RealizeCountedAction x v n c p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prAction v) (SyntaxJpn.mkNP (prNumber c) (mkCN (prBook n)))) )).s ! Wa ! Plain} ;
+    RealizeModalEvent x v m p t = {s = case <m,p,t> of {
+      <Possible,_,Now> => (mkUtt (mkS (prPol p) (mkCl (prSubject x) (mkVP can_VV (mkVP (prEvent v)))))).s ! Wa ! Plain ;
+      <Required,Affirm,Now> => (mkUtt (mkCl (mkVP must_VV (mkVP (prEvent v))))).s ! Wa ! Plain ;
+      _ => nonExist
+    }} ;
+    RealizeCountedAction x v n c p t = {s =
+      let vp : SyntaxJpn.VP = mkVP (prAction v) (SyntaxJpn.mkNP (prNumber c) (mkCN (prBook n))) ;
+          timed : SyntaxJpn.VP = case t of {Later => mkVP vp (ParadigmsJpn.mkAdv "これから") ; _ => vp}
+      in (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) timed))).s ! Wa ! Plain
+    } ;
     RealizeCondition a av ap c cv cp ct = {s = (mkS presentTense (prPol ap) (mkCl (prSubject a) (prEvent av))).ba ! Ga ! Plain ++ "、" ++ (mkS (prTense ct) (prPol cp) (mkCl (prSubject c) (prEvent cv))).s ! Ga ! Plain} ;
     RealizeAttribution x v e a ep et p t = {s = (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prReport v))).subj ! Wa ! Plain ++ (prSubject e).s ! Plain ++ "の" ++ (mkS (prTense et) (prPol ep) (mkCl (prSubject e) (prQuality a))).pred ! Plain ++ "と" ++ (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prReport v))).pred ! Plain} ;
     RealizeConditionalDirective v x ev p cp = {s = (mkS presentTense (prPol cp) (mkCl (prSubject x) (prEvent ev))).ba ! Ga ! Plain ++ "、" ++ (mkImp (prDirective v)).s ! Resp ! (prPol p).b ++ "ください"} ;

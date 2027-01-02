@@ -1,6 +1,6 @@
 -- Estonian concrete for the practical WordBench constructions.
 concrete DefluensPracticalEst of DefluensPractical =
-  open SyntaxEst, ParadigmsEst, Prelude, (G = GrammarEst), (L = LexiconEst), (R = ResEst) in {
+  open SyntaxEst, ParadigmsEst, Prelude, (G = GrammarEst), (L = LexiconEst), (R = ResEst), (T = ParamX) in {
   flags coding = utf8 ;
   flags unlexer = text ;
   param PracticalSubject = Mira | Lea | Noa | Device | Addressee ;
@@ -31,8 +31,14 @@ concrete DefluensPracticalEst of DefluensPractical =
     RealizeTemporalEvent x v r a p t = {s = (mkUtt (mkS t p (mkCl (subject x.key)
       (mkVP (mkVP v) (SyntaxEst.mkAdv r a))))).s} ;
     RealizeModalEvent x v m p t = {s = (mkUtt (mkS t p (mkCl (subject x.key) (mkVP m (mkVP v))))).s} ;
-    RealizeCountedAction x v n c p t = {s = (mkUtt (mkS t p
-      (mkCl (subject x.key) v (mkNP c (mkCN n))))).s} ;
+    RealizeCountedAction x v n c p t = {s =
+      let vp : VP = mkVP v (mkNP c (mkCN n)) ;
+          timed : VP = case t.t of {
+            T.Fut => mkVP vp (ParadigmsEst.mkAdv "tulevikus") ;
+            _ => vp
+          }
+      in (mkUtt (mkS t p (mkCl (subject x.key) timed))).s
+    } ;
     RealizeCondition a av ap c cv cp ct = {s = (mkUtt (G.ExtAdvS (antecedent (subject a.key) av ap)
       (mkS ct cp (mkCl (subject c.key) cv)))).s} ;
     RealizeAttribution x v e a ep et p t = {s = (mkUtt (mkS t p (mkCl (subject x.key)

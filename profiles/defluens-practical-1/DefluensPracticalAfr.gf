@@ -1,6 +1,6 @@
 --# -path=.:alltenses:prelude
 concrete DefluensPracticalAfr of DefluensPractical =
-  open SyntaxAfr, ParadigmsAfr, Prelude, (L = LexiconAfr), (R = ResAfr) in {
+  open SyntaxAfr, ParadigmsAfr, Prelude, (L = LexiconAfr), (R = ResAfr), (T = ParamX) in {
   flags coding = utf8 ;
   flags unlexer = text ;
   lincat
@@ -19,7 +19,13 @@ concrete DefluensPracticalAfr of DefluensPractical =
     RealizeTemporalEvent x v r a p t = {s =
       (mkUtt (mkS t p (mkCl x (mkVP (mkVP v) (SyntaxAfr.mkAdv r a))))).s} ;
     RealizeModalEvent x v m p t = {s = (mkUtt (mkS t p (bareModal x v m))).s} ;
-    RealizeCountedAction x v n c p t = {s = (mkUtt (mkS t p (mkCl x v (mkNP c (mkCN n))))).s} ;
+    RealizeCountedAction x v n c p t = {s =
+      let cl : Cl = mkCl x v (mkNP c (mkCN n)) in
+      case t.t of {
+        T.Past => (mkUtt (mkS anteriorAnt p cl)).s ;
+        _ => (mkUtt (mkS t p cl)).s
+      }
+    } ;
     RealizeCondition a av ap c cv cp ct = {s = (mkUtt (mkS
       (withComma (condition a av ap))
       (mkS ct cp (mkCl c cv)))).s} ;

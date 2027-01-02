@@ -37,10 +37,26 @@ concrete DefluensPracticalMay of DefluensPractical =
     RealizeAction x v o p t = {s = nonExist} ;
     RealizeLocation x a p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prPlace a)))).s} ;
     RealizeDirective v p = {s = case p of { Affirm => (mkUtt (mkImp (prDirective v))).s ; Deny => (mkUtt negativePol (mkImp (prDirective v))).s }} ;
-    RealizeCompletedEvent x v p = {s = case v of { ArriveId => (mkUtt (mkS pastTense (prPol p) (mkCl (prSubject x) (mkV "telah tiba" NoPrefix)))).s ; _ => nonExist }} ;
+    RealizeCompletedEvent x v p = {s = case <v,p> of {
+      <ArriveId,Affirm> => (mkUtt (mkS pastTense (mkCl (prSubject x) (mkV "telah tiba" NoPrefix)))).s ;
+      <ArriveId,Deny> => (mkUtt (mkS negativePol (mkCl (prSubject x)
+        (mkVP (mkVP (prEvent v)) (ParadigmsMay.mkAdv "ketika itu"))))).s ;
+      _ => nonExist
+    }} ;
     RealizeTemporalEvent x v r a p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (mkVP (mkVP (prEvent v)) (SyntaxMay.mkAdv (prRelation r) ((prAnchor a))))) )).s} ;
-    RealizeModalEvent x v m p t = {s = case <p,t> of { <Affirm,Now> => case m of { Possible => (mkUtt (mkCl (prSubject x) (mkVP can_VV (mkVP (prEvent v))))).s ; Required => (mkUtt (mkCl (prSubject x) (mkVP (mkVV "mesti") (mkVP (prEvent v))))).s } ; _ => nonExist }} ;
-    RealizeCountedAction x v n c p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prAction v) (mkNP (prNumber c) (mkCN (prBook n)))) )).s} ;
+    RealizeModalEvent x v m p t = {s = case <m,p,t> of {
+      <Possible,_,Now> => (mkUtt (mkS (prPol p) (mkCl (prSubject x) (mkVP can_VV (mkVP (prEvent v)))))).s ;
+      <Required,Affirm,Now> => (mkUtt (mkCl (prSubject x) (mkVP (mkVV "mesti") (mkVP (prEvent v))))).s ;
+      _ => nonExist
+    }} ;
+    RealizeCountedAction x v n c p t = {s =
+      let cl : SyntaxMay.Cl = mkCl (prSubject x) (prAction v) (mkNP (prNumber c) (mkCN (prBook n))) in
+      case <t,p> of {
+        <Before,Affirm> => (mkUtt (mkS (mkTemp presentTense anteriorAnt) positivePol cl)).s ;
+        <Before,Deny> => nonExist ;
+        _ => (mkUtt (mkS (prTense t) (prPol p) cl)).s
+      }
+    } ;
     RealizeCondition a av ap c cv cp ct = {s = (mkUtt (mkS (lin Adv {s = (SyntaxMay.mkAdv if_Subj (mkS presentTense (prPol ap) (mkCl (prSubject a) (prEvent av)))).s ++ BIND ++ ","}) (mkS (prTense ct) (prPol cp) (mkCl (prSubject c) (prEvent cv))))).s} ;
     RealizeAttribution x v e a ep et p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (mkVP (mkVP (prReport v)) (lin Adv {s = (mkS (prTense et) (prPol ep) (mkCl (prSubject e) (prQuality a))).s}))))).s} ;
     RealizeConditionalDirective v x ev p cp = {s = (lin Utt {s = (SyntaxMay.mkAdv if_Subj (mkS presentTense (prPol cp) (mkCl (prSubject x) (prEvent ev)))).s ++ BIND ++ "," ++ (mkUtt (prPol p) (mkImp (prDirective v))).s}).s} ;

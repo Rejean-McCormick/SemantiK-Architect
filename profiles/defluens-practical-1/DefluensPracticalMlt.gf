@@ -36,14 +36,18 @@ concrete DefluensPracticalMlt of DefluensPractical =
     RealizeEvent x v p t = {s = case <t,p> of { <PrLater,PrAffirm> => (mkUtt (mkS futureTense (mkCl (prSubject x) (prEvent v)))).s ; _ => (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prEvent v)))).s }} ;
     RealizeAction x v o p t = {s = nonExist} ;
     RealizeLocation x a p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prPlace a)))).s} ;
-    RealizeDirective v p = {s = case p of { PrAffirm => (lin Utt {s = v.positive}).s ; PrDeny => (lin Utt {s = v.negative}).s }} ;
+    RealizeDirective v p = {s = imperative v p} ;
     RealizeCompletedEvent x v p = {s = (mkUtt (mkS pastTense (prPol p) (mkCl (prSubject x) (prEvent v)))).s} ;
     RealizeTemporalEvent x v r a p t = {s = (mkUtt (mkCl (prSubject x) (mkVP (mkVP (prEvent v)) (SyntaxMlt.mkAdv (ParadigmsMlt.mkPrep "wara" "wara l-" "wara t-") ((prAnchor a)))))).s} ;
-    RealizeModalEvent x v m p t = {s = case m of { PrPossible => (mkUtt (mkCl (prSubject x) (mkVP (lin VV (can_VV ** {s = table {VImpf (AgP3Sg Fem) => {s1 = "tista'" ; s2 = "tistax" ; s3 = "tistax"} ; f => can_VV.s ! f}})) (mkVP (prEvent v))))).s ; PrRequired => (mkUtt (mkCl (SyntaxMlt.mkNP youSg_Pron) (mkVP must_VV (mkVP (prEvent v))))).s }} ;
-    RealizeCountedAction x v n c p t = {s = (mkUtt (mkCl (prSubject x) (prAction v) (SyntaxMlt.mkNP (prNumber c) (mkCN (prBook n))))).s} ;
+    RealizeModalEvent x v m p t = {s = case <m,t> of {
+      <PrPossible,PrNow> => (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (mkVP (lin VV (can_VV ** {s = table {VImpf (AgP3Sg Fem) => {s1 = "tista'" ; s2 = "tistax" ; s3 = "tistax"} ; f => can_VV.s ! f}})) (mkVP (prEvent v)))))).s ;
+      <PrRequired,PrNow> => case p of {PrAffirm => (mkUtt (mkCl (SyntaxMlt.mkNP youSg_Pron) (mkVP must_VV (mkVP (prEvent v))))).s ; PrDeny => nonExist} ;
+      _ => nonExist
+    }} ;
+    RealizeCountedAction x v n c p t = {s = (mkUtt (mkS (prTense t) (prPol p) (mkCl (prSubject x) (prAction v) (SyntaxMlt.mkNP (prNumber c) (mkCN (prBook n)))))).s} ;
     RealizeCondition a av ap c cv cp ct = {s = (lin Utt {s = (SyntaxMlt.mkAdv if_Subj (mkS (mkCl (prSubject a) (prEvent av)))).s ++ BIND ++ "," ++ (mkUtt (mkCl (prSubject c) (prEvent cv))).s}).s} ;
     RealizeAttribution x v e a ep et p t = {s = (mkUtt (mkCl (prSubject x) (prReport v) (mkS (mkCl (prSubject e) (prQuality a))))).s} ;
-    RealizeConditionalDirective v x ev p cp = {s = (lin Utt {s = (SyntaxMlt.mkAdv if_Subj (mkS (mkCl (prSubject x) (prEvent ev)))).s ++ BIND ++ "," ++ v.positive}).s} ;
+    RealizeConditionalDirective v x ev p cp = {s = (lin Utt {s = (SyntaxMlt.mkAdv if_Subj (mkS (prPol cp) (mkCl (prSubject x) (prEvent ev)))).s ++ BIND ++ "," ++ imperative v p}).s} ;
     Mira_Subject = MiraId ;
     Lea_Subject = variants {} ;
     Noa_Subject = variants {} ;
@@ -94,6 +98,9 @@ concrete DefluensPracticalMlt of DefluensPractical =
     Document_Object = nonExist ;
     Flower_Object = nonExist ;
   oper
+    imperative : {positive, negative : Str} -> OpPol -> Str = \v,p -> case p of {
+      PrAffirm => v.positive ; PrDeny => v.negative
+    } ;
     prSubject : SubjectId -> SyntaxMlt.NP = \k -> case k of {
       MiraId => (SyntaxMlt.mkNP (ParadigmsMlt.mkPN "Mira" ParadigmsMlt.feminine)) ;
       DeviceId => (SyntaxMlt.mkNP the_Quant (mkCN (mkN "apparat"))) ;
